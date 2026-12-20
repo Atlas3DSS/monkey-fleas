@@ -1,0 +1,120 @@
+{
+  "study_id": "PVFT-REINFORCE-K-FLEA-KILLGATE-01",
+  "queue_id": 7975,
+  "prereg_sha256": "c0e1fe7b3f549db9ea790b012691ee54d43ee1f5a7bdc9c6c1d7f4bf88237fe3",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "model": "Qwen3.5-4B (float16)",
+  "flea_params": 57344,
+  "flea_bf16_kb": 112.0,
+  "flea_4bit_kb": 28.0,
+  "elapsed_s": 117.01,
+  "verdicts": {
+    "RK1_reinforce_k_beats_frozen_on_unseen": "FLOP",
+    "RK2_reinforce_k_beats_untethered_on_collateral": "FLOP",
+    "RK3_reinforce_k_beats_or_matches_sft_with_lower_drift": "FLOP"
+  },
+  "n_pass": 0,
+  "n_total": 3,
+  "arms": {
+    "A_frozen_base": {
+      "unseen_exact_pass": 0,
+      "unseen_total": 8,
+      "unseen_exact_rate": 0.0,
+      "unseen_mean_reward": 0.0,
+      "collateral_mean_kl_nats": 0.0,
+      "collateral_mean_nll": 2.67137,
+      "samples": [
+        {
+          "expected": "VL_SUM=68",
+          "got": "It is not possible to compute the sum of 17 and 51",
+          "exact": false
+        },
+        {
+          "expected": "VL_SUM=106",
+          "got": "It is not possible to compute the sum of 79 and 27",
+          "exact": false
+        },
+        {
+          "expected": "VL_SUM=100",
+          "got": "It is not possible to compute the sum of 45 and 55",
+          "exact": false
+        }
+      ]
+    },
+    "B_sft_flea_same_budget": {
+      "unseen_exact_pass": 5,
+      "unseen_total": 8,
+      "unseen_exact_rate": 0.625,
+      "unseen_mean_reward": 0.6812,
+      "collateral_mean_kl_nats": 0.326511,
+      "collateral_mean_nll": 2.89975,
+      "samples": [
+        {
+          "expected": "VL_SUM=68",
+          "got": "VL_SUM=68",
+          "exact": true
+        },
+        {
+          "expected": "VL_SUM=106",
+          "got": "VL_SUM=106",
+          "exact": true
+        },
+        {
+          "expected": "VL_SUM=100",
+          "got": "VL_SUM=99",
+          "exact": false
+        }
+      ]
+    },
+    "C_untethered_reinforce_flea": {
+      "unseen_exact_pass": 3,
+      "unseen_total": 8,
+      "unseen_exact_rate": 0.375,
+      "unseen_mean_reward": 0.4688,
+      "collateral_mean_kl_nats": 0.119859,
+      "collateral_mean_nll": 2.67737,
+      "samples": [
+        {
+          "expected": "VL_SUM=68",
+          "got": "VL_SUM=68",
+          "exact": true
+        },
+        {
+          "expected": "VL_SUM=106",
+          "got": "VL_SUM=96",
+          "exact": false
+        },
+        {
+          "expected": "VL_SUM=100",
+          "got": "VL_SUM=99",
+          "exact": false
+        }
+      ]
+    },
+    "D_reinforce_k_kl_tethered_flea": {
+      "unseen_exact_pass": 0,
+      "unseen_total": 8,
+      "unseen_exact_rate": 0.0,
+      "unseen_mean_reward": 0.0,
+      "collateral_mean_kl_nats": 0.911414,
+      "collateral_mean_nll": 3.13593,
+      "samples": [
+        {
+          "expected": "VL_SUM=68",
+          "got": "ecca c\u00e2te\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531",
+          "exact": false
+        },
+        {
+          "expected": "VL_SUM=106",
+          "got": "ecca c\u00e2te\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531",
+          "exact": false
+        },
+        {
+          "expected": "VL_SUM=100",
+          "got": "ecca c\u00e2te\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531\u0531",
+          "exact": false
+        }
+      ]
+    }
+  }
+}

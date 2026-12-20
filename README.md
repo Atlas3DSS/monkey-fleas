@@ -1,25 +1,62 @@
 # Monkey Fleas (`monkey-fleas`)
 
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+**Tiny Deterministic "Knowing-When" Micromachines That Save Compute, Verify Every Seam, and Log Every Dead End.**
 
-## Plain Overview
-
-- **What breaks without it:** Running a large model on every low-entropy byte wastes compute and hits single-core latency cliffs (`180 us/byte`), naive lag-1 surprise gating wakes the trunk `94.3%` of the time (`+0.093 bpb` loss), and floor-shifted integer online SGD drifts away from FP32.
-- **What it does:** Ships Plank-scale (`~250K` to `400K` parameter, `~220 KB` INT4+zlib, `~4` to `10 us/step` on one AVX2 CPU core) deterministic "knowing when" micromachines: instantaneous Shannon-entropy gating ($H(P_{\text{flea}}) \le \tau$), `2`-scale log-pool mixing (`16.2x` MDL rent ROI), zero-false-positive UTF-8/XML hard nogoods, bit-exact 32-bit rANS weight packing, deterministic `Q16.32` error-feedback integer online adaptation (`0.004 bpb` from FP32), `10` bundled live-silicon evidence logs (+ `3` pre-registration JSONs in `evidence/`: `2` executed logging survivors `KG1 PASS`/`G3 PASS` and killed hypotheses `KG2` to `KG5 FLOP` and `G1`/`G2`/`G4 FLOP`, plus `1` `PRE_REGISTERED_UNRUN` Optical-Flea DiT/ViT/VAE/TE kill-gate), and the [`ARCHITECTURE_INVERTED_PYRAMID.md`](ARCHITECTURE_INVERTED_PYRAMID.md) specification.
-- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` (`22/22` files) offline with Python 3 stdlib.
-
-### Opt-In Integration Hooks
-
-All code, tests, evidence JSONs, and checksums run standalone with zero vendor lock-in:
-
-- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt` (`22` verified files; `23` tracked total including `SHA256SUMS.txt`).
-- **Optional local inference (`atlas-ingine`):** Users reproducing `G1` Half-DMA socket maps or pairing compact Flea gates with native local serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this repository.
-- **Optional verification and omni-modal tools (`omni`):** Users evaluating the `O(1)` Verified-Ledger host coupling (`Section 8`, `Section 11`) or modular authorization/decision primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); standalone and opt-in with zero forced workflow.
-- **Sister Repositories:** [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) (`01_` to `06_`), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench).
-
-> **License Note for Compression Contests:** This research repository is licensed under `MITNC-1.0` (`LICENSE`). Any standalone executable submitted to an OSI-only benchmark (such as the Hutter Prize) must be published separately under an OSI-approved license (e.g., MIT or Apache-2.0) per contest rules.
+> **Ecosystem Links & Visual Demos:**
+> - **Adapter Primitives + Video/Image/Voice Galleries:** [Atlas3DSS/atlas-microfiche-fleas](https://github.com/Atlas3DSS/atlas-microfiche-fleas) · [HF Weights](https://huggingface.co/Atlas3D/atlas-microfiche-fleas) · [HF Full-Motion Demos](https://huggingface.co/datasets/Atlas3D/atlas-microfiche-fleas-demos)
+> - **1-CPU Lossless Compression Game & Scoreboard:** [Atlas3DSS/1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza)
+> - **License:** `MITNC-1.0` ([`LICENSE`](LICENSE)) — OSI/MIT contest compatibility note below.
 
 ---
+
+## Plain-English Guide (Who / What / Where / When / Why / What-Not)
+
+- **Who:** Atlas 3DSS, building small, auditable, deterministic control and routing primitives for local AI and lossless compression.
+- **What:** A zero-dependency Python 3 library (`monkey_fleas.py`) plus `15` sealed live-silicon evidence files testing tiny (`~220 KB` INT4) "knowing-when" micromachines: instantaneous Shannon-entropy gating (cruise on predictable spans, wake the big model only on surprise), 2-scale log-pooling (`16.2×` MDL rent ROI), zero-false-positive UTF-8/XML hard-nogood DFAs, bit-exact `rANS` weight packing, and `Q16.32` error-feedback integer online adaptation.
+- **Where:** Core library + unit tests run **100% offline with Python 3.10+ standard library only** (`0` third-party dependencies, `< 0.1 s`). GPU/CPU silicon measurements ran on single-core AVX2 Linux (`g++ -O3 -march=native -mrecip=none`), RTX 3090, Tesla V100-32GB, and RTX PRO 6000 Blackwell.
+- **When:** `axis1`–`axis9`, `KG1`–`KG5`, and `PVFT-SUBSPACE-PARTIAL-SHADOW-01` (`2026-12-19`); `REINFORCE-K` popped-nogood sync + Vik engineering standard (`2026-12-20`).
+- **Why:** Running a large model on every predictable token wastes energy and hits single-core latency cliffs (`180 us/B`), while blindly fine-tuning one giant entangled mesh destroys auditability. Separating a frozen carrier from small deterministic gates and verified ledgers preserves exactness and exposes exactly where extrapolation fails.
+- **What It Is NOT (Honest Popped Nogoods):**
+  - **NOT a full Hutter Prize record compressor** — see [Atlas3DSS/1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza) for honest comparison vs `fx2-cmix-T` (`100.42 MB`).
+  - **Rigid `6 × 380K` regime silos FAILED** (`+1.14 bpb` worse than a converged shared trunk).
+  - **Floor-shifted integer SGD FAILED** (`+0.06` to `+0.54 bpb` drift; replaced by `Q16.32 EF` carry).
+  - **`REINFORCE-K` on tiny 28 KB Fleas FAILED (`0/3 FLOP`)** (`0/8` unseen exact, degenerate token loop vs `5/8` SFT Flea).
+  - **Post-hoc KV partial shadowing beat whole-token eviction (`13/32` vs `0/32`) but still trailed Dense INT4 (`1.9293` nats)** — proving ground-up manifold-aware tokenizers are required.
+
+---
+
+## Target System, Data Provenance & How to Reproduce
+
+### Target System & Dependencies
+- **Core Library (`monkey_fleas.py` & `tests/`):** Linux, macOS, or Windows (`x86_64` / `arm64`), Python **3.10–3.12**, standard library only (`0` external packages; declared in [`pyproject.toml`](pyproject.toml) and [`requirements.txt`](requirements.txt)).
+- **Optional Research Case Scripts (`cases/`):** `g++` with AVX2 (`-O3 -march=native -mrecip=none`) for the C++ single-core benchmark, and PyTorch `>=2.2` + CUDA GPU (`>=16 GB` VRAM) for GPU training cases.
+
+### Data Provenance & Limitations
+- **Compression Benchmarks (`axis1`–`axis9`, `KG1`–`KG5`):** Evaluated on standard `enwik7` (`10 MB`) and `enwik8` (`100 MB`) English Wikipedia XML dumps (CC-BY-SA / GFDL) with strictly causal held-out evaluation slices and zero lookahead.
+  - *Limitations:* `enwik8` is English Wikipedia XML (rich in markup and repetition); `enwik9` sizes are linear projections without Wikipedia-specific `fx2` dictionaries or full `cmix` mixers.
+- **LLM Subspace & `REINFORCE-K` Benchmarks (`Qwen3.5-4B`):** Evaluated on disjoint post-cutoff prose continuations, multi-needle retrieval fixtures (`K=16`), and synthetic arithmetic verification prompts.
+  - *Limitations:* Narrow controlled probes verify structural invariants and failure shapes rather than general open-domain chat quality.
+
+### Step-by-Step Offline Reproduction
+
+```bash
+git clone https://github.com/Atlas3DSS/monkey-fleas.git
+cd monkey-fleas
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+python3 -B -m unittest discover -s tests -p "test_*.py" -v
+python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json
+sha256sum -c SHA256SUMS.txt
+```
+
+> **License Note for Compression Contests:** This research repository is licensed under `MITNC-1.0` (`LICENSE`). Any standalone executable submitted to an OSI-only benchmark (such as the Hutter Prize) will be dual-released separately under an OSI-approved license (MIT / Apache-2.0) per contest rules.
+
+---
+
+## Full Technical Ledger & Sealed Evidence (Below the Fold)
+
+<details>
+<summary><strong>Expand Full 13-Section Empirical Ledger, External Baselines, Cross-Disciplinary Notes & Popped Nogoods</strong></summary>
 
 ## Measured Empirical Results & Honest Falsifications (`enwik8`, `100,000,000` Real Wikipedia XML Bytes)
 
@@ -195,7 +232,7 @@ Locked in [`evidence/PREREG_OPTICAL_FLEA_DIT_SUBPIXEL_POLARIZER_01.json`](eviden
 
 - **Arbitrary Molt/Bolt Sparse-to-Coarse Ratchet:** Bolts onto entry/exit or molts at arbitrary DiT/ViT/VAE/TE layers combining `AREX-C` (`arXiv:2610.03483`) + `PHASE` Helmholtz (`arXiv:2609.37609`) smooth bulk, `4x` factorized inverted-foveation subpixel micro-LED projections (`vec4`), 3-regime Interferometric Monkey Fleas (`Sonar Array [M20 calibrated ROC] -> Free-Bounce constructive +0 / destructive +pi null steering -> Sparse Jumpers`), per-step `4x4` Mueller polarizer/gamut sink, and `O(sqrt(N))` harmonic seam inpainting (`Burt & Adelson 1983`; `Masnou & Morel 1998`).
 - **Dynamic Dictionary Randomness Bound (`arXiv:2612.15100`):** Per Yingchareonthawornchai & Zuzic (Dec 2026, Lean-verified), deterministic `O(1)` dynamic dictionaries in `O(N)` space are impossible for intermediate key lengths. Waking static tables stay deterministic `O(1)` (`FKS 1984` / `<=16`-bit short keys); dynamic online Flea/VL inserts use logged-seed salted randomized hashing (replay-deterministic given the PRNG seed) with deterministic static rebuilds deferred offline to Dreamtime.
-- **Decomposed Ephemeral Learning (`REINFORCE-K`, `arXiv:2612.27713`):** Ephemeral in-session Flea updates decompose into **unclipped surprise** (preserving rare tail seams without clipping bias) plus a **single KL tether back to the frozen rollout trunk** (bounding variance across heterogeneous/quantized kernels and relaxing cleanly back to baseline once local surprise clears).
+- **Decomposed Ephemeral Learning (`REINFORCE-K` — POPPED NOGOOD, `0/3 FLOP`, `evidence/pvft_reinforce_k_flea_01_results.json`):** Tested live on `Qwen3.5-4B` (`28 KB` 4-bit Flea, V100-32GB, `PREREG_REINFORCE_K_FLEA_01.json`). KL-tethered `REINFORCE-K` collapsed to `0/8` unseen exact (`KL = 0.9114`, degenerate Unicode token loop), losing to both same-budget SFT Flea (`5/8` unseen exact, `KL = 0.3265`) and untethered REINFORCE (`3/8`, `KL = 0.1199`). Locked as popped nogood: do not use KL-tethered `REINFORCE-K` on tiny 28 KB Fleas.
 - **Survivor-Gated Phase 0 / Phase 0.5:** Only primitives surviving silicon kill-gates (`K1` to `K6`) promote into `atlas-ingine` adapters, non-monolithic manifold-aware quants across served LLMs/TEs/DiTs/ViTs/VAEs/Audio, end-to-end benchmarks, and first-class Omni UX/docs.
 
 ---
@@ -207,3 +244,5 @@ python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 sha256sum -c SHA256SUMS.txt
 ```
+
+</details>

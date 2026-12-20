@@ -1,0 +1,20 @@
+{
+  "schema_version": "pvft-prereg-v1",
+  "study_id": "PVFT-REINFORCE-K-FLEA-KILLGATE-01",
+  "queue_id": 7975,
+  "created_utc": "2026-12-20T08:38:00Z",
+  "prior_stance": "S=0 assume_crap",
+  "host_model": "Qwen3.5-4B (bf16)",
+  "adapter_budget": "Rank-4 Flea on 4 late attention v_proj layers (layers 24,26,28,30): ~4x4x(1024+2560)*2B = 114.7 KB bf16 (~28.7 KB 4-bit)",
+  "arms": [
+    "A_frozen_base",
+    "B_sft_flea_same_budget",
+    "C_untethered_reinforce_flea",
+    "D_reinforce_k_kl_tethered_flea"
+  ],
+  "kill_gates": {
+    "RK1_reinforce_k_beats_frozen_on_unseen": "KL-tethered REINFORCE-K Flea strictly improves held-out unseen task pass rate over Frozen Base.",
+    "RK2_reinforce_k_beats_untethered_on_collateral": "KL-tethered REINFORCE-K achieves strictly lower collateral KL drift on untouched general prose than untethered REINFORCE while matching or beating unseen task pass rate.",
+    "RK3_reinforce_k_beats_or_matches_sft_with_lower_drift": "KL-tethered REINFORCE-K achieves strictly lower collateral prose KL drift than matched-budget SFT Flea while keeping unseen task accuracy >= SFT."
+  }
+}
