@@ -1,0 +1,22 @@
+{
+  "schema_version": "atlas_prereg_hypothesis/v1",
+  "study_id": "PVFT-OPTICAL-FLEA-DIT-SUBPIXEL-POLARIZER-KILLGATE-01",
+  "date_utc": "2026-12-20",
+  "status": "PRE_REGISTERED_UNRUN",
+  "certifies_zero_unknowns": false,
+  "scope": "Pre-registered silicon kill-gate for DiT/ViT/VAE/TE arbitrary molt/bolt Sparse-to-Coarse Monkey Ball Ratchet combining AREX-C/PHASE continuous bulk, 4x factorized inverted-foveation subpixel micro-LED projections, 3-regime Interferometric Monkey Fleas (Sonar Array -> Free-Bounce -> Sparse Jumpers) with decomposed REINFORCE-K ephemeral KL-tethered learning, per-step 4x4 Mueller polarizer/gamut sink, and O(sqrt(N)) harmonic seam inpainting.",
+  "prior_art_and_formal_bounds": [
+    "Pre-1999 optical/signal lineage: Malus (1809), Stokes (1852), Abbe (1886), Lippmann (1891), CIE (1931), Lueg (1936), Jones (1941), Zernike (1942), MacAdam (1942), Mueller (1943), North (1943), Bode sensitivity integral (1945), Chandrasekhar (1950), Woodward (1953), Pancharatnam (1956), Capon (1969), Berreman (1972), Bayer (1973), Floyd-Steinberg (1976), Bracewell (1978), Burt-Adelson (1983), Ulichney (1987), Wolff (1990), Freeman-Adelson (1991), Nayar (1997), Morovic-Luo (1997), Masnou-Morel (1998).",
+    "Modern MIT/arXiv anchors: PHASE-MHD smooth Helmholtz projection (arXiv:2609.37609), AREX/AREX-C affine-residual exponential flow (arXiv:2610.03483), APCodec (arXiv:2402.10533), STFTCodec unwrapped phase derivatives (arXiv:2503.16989).",
+    "Dynamic dictionary lower bound (Yingchareonthawornchai & Zuzic, Dec 2026, arXiv:2612.15100, Lean-verified): O(1) dynamic online Flea/VL dictionaries over intermediate-length keys MUST use seed-pinned randomized hashing (or deferred static FKS consolidation), never naive deterministic O(1) dynamic inserts.",
+    "Decomposed ephemeral learning (REINFORCE-K, Hu et al. / NVIDIA, Dec 2026, arXiv:2612.27713): ephemeral in-session Flea updates keep unclipped importance/surprise signals paired with a single KL tether back to the frozen rollout trunk, bounding variance across quantized/heterogeneous kernels without brittle clipping."
+  ],
+  "kill_gates": {
+    "K1_bode_null_and_phase_margin": "Under N=4 factorized microprojections, multi-attribute prompts with <=3 simultaneous local nulls MUST hold >= 6 dB notch depth and <= 0 dB sidelobe leak, with Flea destructive phase error |delta_phi| < pi/3 so null-band energy never exceeds baseline (explicitly logging the N-1=3 Bode boundary when >=4 nulls collide in one patch).",
+    "K2_mueller_idempotence_and_fine_tone_shading": "Per-step 4x4 Mueller polarizer (idempotent P^2=P or noise-only residual gate) + hue-preserving smooth gamut roll-off + 4x subpixel phase projection MUST reduce low-contrast fine-tone banding >= 2x vs 8-bit VAE and match or beat 16-bit dithered VAE on synthetic vector/glyph/raw-PBR targets (never relying on 4:2:0 JPEG alone for subpixel/Stokes ground truth), with <= 0.5 dB SNR loss across T steps.",
+    "K3_m20_calibrated_3regime_sonar_roc": "Calibrated Sonar -> Free-Bounce -> Sparse Jumpers regime gate MUST achieve held-out TPR >= 0.80 at FAR <= 0.10 across noise schedules (explicitly clearing prior M20 #1256 uncalibrated-dial kill: 37.5% TPR / 12.5% FAR mid collapse, 87.5% FAR paranoid).",
+    "K4_monkey_beaming_adherence_and_seam_inpaint": "On multi-object subspace editing ('Monkey Beaming'), constructive main-lobe + destructive null-steering + O(sqrt(N)) harmonic seam inpainting MUST beat standard mask-inpainting/ControlNet baselines on prompt-attribute bleed while holding untouched-background LPIPS <= 0.03 and seam-ring gradient error <= 16-bit dense VAE across >= 2 ratchet repeats.",
+    "K5_blackwell_dense_tile_and_frozen_molt_parity": "Fused vec4 factorized projection + 3-regime Flea molt onto frozen DiT/ViT/VAE layers MUST hold p50/p99 wall-clock ms/image <= 1.05x dense DiT on Blackwell (avoiding prior 0.64x-0.73x branchy kernel slowdown) and zero-retrain frozen AdaLN/RoPE FID drift <= +1%.",
+    "K6_ephemeral_kl_tether_and_salted_o1": "Decomposed ephemeral Flea learning (unclipped surprise + rollout KL tether) MUST prevent catastrophic drift over 65k-step streams across quantized/heterogeneous kernels, and online Flea dictionary ops MUST use logged-seed randomized hashing complying with arXiv:2612.15100."
+  }
+}

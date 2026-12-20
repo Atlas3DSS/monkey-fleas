@@ -189,6 +189,17 @@ Bundled in [`evidence/PREREG_SUBSPACE_PARTIAL_SHADOW_01.json`](evidence/PREREG_S
 
 ---
 
+## 13. Pre-Registered Optical-Flea DiT/ViT/VAE/TE Molt & Decomposed Ephemeral Learning
+
+Locked in [`evidence/PREREG_OPTICAL_FLEA_DIT_SUBPIXEL_POLARIZER_01.json`](evidence/PREREG_OPTICAL_FLEA_DIT_SUBPIXEL_POLARIZER_01.json) (`status: PRE_REGISTERED_UNRUN`, `S=0` until measured on silicon):
+
+- **Arbitrary Molt/Bolt Sparse-to-Coarse Ratchet:** Bolts onto entry/exit or molts at arbitrary DiT/ViT/VAE/TE layers combining `AREX-C` (`arXiv:2610.03483`) + `PHASE` Helmholtz (`arXiv:2609.37609`) smooth bulk, `4x` factorized inverted-foveation subpixel micro-LED projections (`vec4`), 3-regime Interferometric Monkey Fleas (`Sonar Array [M20 calibrated ROC] -> Free-Bounce constructive +0 / destructive +pi null steering -> Sparse Jumpers`), per-step `4x4` Mueller polarizer/gamut sink, and `O(sqrt(N))` harmonic seam inpainting (`Burt & Adelson 1983`; `Masnou & Morel 1998`).
+- **Dynamic Dictionary Randomness Bound (`arXiv:2612.15100`):** Per Yingchareonthawornchai & Zuzic (Dec 2026, Lean-verified), deterministic `O(1)` dynamic dictionaries in `O(N)` space are impossible for intermediate key lengths. Waking static tables stay deterministic `O(1)` (`FKS 1984` / `<=16`-bit short keys); dynamic online Flea/VL inserts use logged-seed salted randomized hashing (replay-deterministic given the PRNG seed) with deterministic static rebuilds deferred offline to Dreamtime.
+- **Decomposed Ephemeral Learning (`REINFORCE-K`, `arXiv:2612.27713`):** Ephemeral in-session Flea updates decompose into **unclipped surprise** (preserving rare tail seams without clipping bias) plus a **single KL tether back to the frozen rollout trunk** (bounding variance across heterogeneous/quantized kernels and relaxing cleanly back to baseline once local surprise clears).
+- **Survivor-Gated Phase 0 / Phase 0.5:** Only primitives surviving silicon kill-gates (`K1` to `K6`) promote into `atlas-ingine` adapters, non-monolithic manifold-aware quants across served LLMs/TEs/DiTs/ViTs/VAEs/Audio, end-to-end benchmarks, and first-class Omni UX/docs.
+
+---
+
 ## Quickstart & Verification
 
 ```bash
