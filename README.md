@@ -124,7 +124,21 @@ Bundled in [`evidence/axis9_real_rans_fixedpoint_online.json`](evidence/axis9_re
 - **Deterministic Fixed-Point (`Q16.16`) Online Head & Floor-Shift Bias Nogood:** Frozen `INT4` scored `1.9662 bpb`; FP32 online SGD hit `1.8141 bpb` (`-0.1521 bpb`); pure integer `shift_3` hit **`1.9425 bpb` (`-0.0237 bpb`, bit-exact replay verified)**, while `shift_4` to `shift_6` regressed (`2.027` to `2.505 bpb`). Root cause isolated: arithmetic right shift (`>>`) floors toward negative infinity (`(-1) >> k == -1` vs `(+1) >> k == 0`), injecting a systematic positive weight drift at small step sizes. Symmetric rounding or error-feedback accumulators are required before integer online SGD matches FP32.
 - **Sutton-Limit Exact `VL` Profile (`299,991` held-out bytes):** `19.71%` of bytes had an exact causal `>=8`-byte match at `77.91%` exact next-byte accuracy.
 
-### 10. Architectural Synthesis: Two Flea Species & Host-as-ATC Radar
+### 10. Deterministic Binary `PASS`/`FLOP` Grav Boots & Host-ATC Evaluation (`pvft_grav_boots_and_atc_01_results.json`, `0444` Pre-Reg `8c39ab54`)
+
+Bundled in [`evidence/PREREG_GRAV_BOOTS_AND_ATC_01.json`](evidence/PREREG_GRAV_BOOTS_AND_ATC_01.json) and [`evidence/pvft_grav_boots_and_atc_01_results.json`](evidence/pvft_grav_boots_and_atc_01_results.json) (`200,000`-byte multi-seam stream + `1%` deterministic 64-byte `10`-sigma hostile bursts every `4096` B, RTX PRO 6000 Blackwell):
+
+| Pre-Registered Binary Kill Gate | Measured Result | Verdict |
+|---|---|---|
+| **`KG1_Q16_32_EF_PARITY`** | Deterministic integer **Q16.32 Error-Feedback (`EF`) carry** hit **`1.7336 bpb`** vs FP32 online SGD `1.7296 bpb` (`|diff| = 0.0040 <= 0.005`), **`-0.1379 bpb`** (`17.24 MB` proj. `enwik9`) vs frozen `INT4` (`1.8715`), `0`-bit SHA-256 replay verified | **`PASS`** |
+| `KG2_TETHER_AND_EPSILON_MOD` | Surprisal-gated `epsilon`-Mod tether cut hostile mean `bpb` (`1.8792` vs `1.9118` unbooted = `-0.0326 bpb` / `4.08 MB`) and `p95` (`2.768` vs `2.852`), and cut unrecovered episodes (`133 -> 78`, fixed tether `64`), but failed strict `0`-episode and `1%`-pure-noise `p99` (`11.40` vs `10.82`) gates | **`FLOP`** |
+| `KG3_SAR_RIDGE_OFF_AND_FROBENIUS` | Hard ATC `SINGULARITY` reset (`274` resets to `W0`) drove unrecovered episodes to **`0`**, but over-resetting discarded good local article memory (`1.9393` vs `1.8792` smooth tether) | **`FLOP`** |
+| `KG4_POLARITY_LOCK_ABLATION` | Antipodal cosine lock (`cos(w_t, w_0) >= 0`) triggered `0/3,124` steps (`chatter = 0.0`, byte-identical SHA-256 to `{Tether+Frobenius+SAR}`); redundant dead weight once Frobenius clamp is active | **`FLOP`** |
+| `KG5_HOST_ATC_4STATE_CLOSED_LOOP` | `0` unrecovered episodes and `18.81% >= 15%` Sutton-Limit `CRUISE` skip, but hard-reset mean `bpb` (`1.9393`) trailed unbooted (`1.9118`) | **`FLOP`** |
+
+**Popped nogoods locked permanently:** (1) Replace floor-shifted integer SGD with **Q16.32 EF carry** (`PASS`, `0.004 bpb` from FP32, bit-exact across CPUs); (2) **Kill Antipodal Polarity Lock** (`0` activations under Frobenius clamp); (3) **Kill hair-trigger hard `W=W0` ATC resets** (use smooth `epsilon`-modification / `Dynamic Eval` tether, which beat unbooted by `-0.0326 bpb` on the hostile stream).
+
+### 11. Architectural Synthesis: Two Flea Species & Host-as-ATC Radar
 
 Empirical results across `axis1` through `axis9` separate two distinct sub-megabyte Flea species riding on a Host (spanning the deterministic **Sutton Limit** to the calibrated probabilistic **Monkey Bound**):
 

@@ -1,0 +1,39 @@
+{
+  "schema_version": "pvft-grav-boots-and-atc-prereg/v1",
+  "study_id": "PVFT-GRAV-BOOTS-AND-ATC-01",
+  "created_utc": "2026-12-20T03:24:00Z",
+  "prior_stance": "S=0 (default crap; binary PASS/FLOP gates locked before execution)",
+  "lit_review_inputs": [
+    "LIT-GAME-1 (inkling-agent-helper-57781a): kNN-LM, Dynamic Eval (Krause 2018), Infini-gram, TTT, Titans, Deja Vu, PowerInfer, fx2-cmix-T",
+    "LIT-GAME-2 (inkling-agent-helper-649303): Leaky LMS, sigma/epsilon-modification, EATA, SAR, CoTTA, RDumb, GEM/A-GEM/PCGrad, Q16.32 EF carry"
+  ],
+  "popped_before_glass": [
+    "Plain arithmetic right-shift / RTN Q16.16 integer SGD (killed by axis9 floor-bias drift; replaced by deterministic Q16.32 error-feedback carry)",
+    "Zero-init delta cosine polarity lock (killed up front; polarity lock tested ONLY on non-zero anchored W0 rows)",
+    "Expensive per-step SVD spectral clamp (baseline replaced by O(d) per-step grad-clip + Frobenius ball clamp ||dW||_F <= R_F)"
+  ],
+  "dataset": {
+    "source": "enwik8",
+    "train_slice": [0, 40000000],
+    "stream_slice": [95000000, 95200000],
+    "hostile_outlier_injection": "1% deterministic 10-sigma random-byte burst shocks every 4096 bytes (64-byte bursts) to stress-test RIDGE-OFF & SINGULARITY recovery"
+  },
+  "binary_kill_gates": {
+    "KG1_Q16_32_EF_PARITY": {
+      "rule": "Deterministic integer Q16.32 error-feedback carry online head matches FP32 online SGD within <=0.005 bpb, beats frozen INT4 by >=0.050 bpb, and verifies 0-bit SHA-256 replay across 2 runs"
+    },
+    "KG2_TETHER_AND_EPSILON_MOD": {
+      "rule": "Best of Fixed-lambda Tether (Dynamic Eval) or Surprisal-Gated epsilon-Modification strictly beats unbooted online SGD on BOTH mean bpb AND p99 chunk bpb across the multi-seam + hostile-burst stream with 0 unrecovered collapse episodes (>0.02 bpb worse than frozen for >2 consecutive 64-byte chunks)"
+    },
+    "KG3_SAR_RIDGE_OFF_AND_FROBENIUS": {
+      "rule": "Host-ATC RIDGE-OFF gradient suppression (SAR reliable-sample filtering) + Frobenius ball clamp ||dW||_F <= R_F strictly cuts hostile-burst p99 bpb vs unbooted SGD AND improves mean bpb over unbooted SGD"
+    },
+    "KG4_POLARITY_LOCK_ABLATION": {
+      "rule": "Antipodal polarity lock (cos(w_t, w_0) >= 0 on anchored head rows) PASSES iff chatter_frac < 0.10 AND cuts seam p99 spike by >= 10% over {Tether + Frobenius + SAR} without hurting mean bpb; otherwise FLOP (kill polarity lock)"
+    },
+    "KG5_HOST_ATC_4STATE_CLOSED_LOOP": {
+      "rule": "Full 2-bit Host-ATC (00 CRUISE / 01 SINGULARITY / 10 RIDGE-OFF / 11 GOLD) on 105 KB Flea + O(1) VL+n-gram Host achieves 0 unrecovered collapse episodes, >=15% CRUISE Host-skip fraction, and strictly lower net bpb than BOTH frozen Flea-on-Host AND unbooted online Flea-on-Host"
+    }
+  },
+  "certifies_zero_unknowns": false
+}

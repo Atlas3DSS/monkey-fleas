@@ -1,0 +1,153 @@
+{
+  "schema_version": "pvft-grav-boots-and-atc-results/v1",
+  "prereg_sha256": "8c39ab548d8765929fbaf409ca07272ff67a8235b4243d87f07916636f1f72fa",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "elapsed_s": 285.52,
+  "verdicts": {
+    "KG1_Q16_32_EF_PARITY": "PASS",
+    "KG2_TETHER_AND_EPSILON_MOD": "FLOP",
+    "KG3_SAR_RIDGE_OFF_AND_FROBENIUS": "FLOP",
+    "KG4_POLARITY_LOCK_ABLATION": "FLOP",
+    "KG5_HOST_ATC_4STATE_CLOSED_LOOP": "FLOP"
+  },
+  "clean_stream": {
+    "frozen_int4": {
+      "mean_bpb": 1.871515,
+      "p95_chunk_bpb": 2.844131,
+      "p99_chunk_bpb": 3.36357,
+      "max_chunk_bpb": 4.636598,
+      "unrecovered_episodes": 0,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 3124,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 0
+      },
+      "final_w_sha256": "12758c328b0233ded8cdbd3f1f6e588cba57a86161feb371b69db037d45abc92",
+      "trajectory_sha256": "c5b266b3dfc10d625b34184da6be3f7074089a66ba0f4cc0167334bd4ab992f9"
+    },
+    "fp32_online_sgd_lr00625": {
+      "mean_bpb": 1.729552,
+      "p99_chunk_bpb": 3.205408
+    },
+    "q16_32_ef_integer_online": {
+      "mean_bpb": 1.733574,
+      "p95_chunk_bpb": 2.633516,
+      "p99_chunk_bpb": 3.206975,
+      "max_chunk_bpb": 4.406241,
+      "unrecovered_episodes": 86,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1644,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 1480
+      },
+      "final_w_sha256": "1bd6ad4a670106d5efca02e0126003e1fcc8f96106ea49abb59863b3fa644195",
+      "trajectory_sha256": "becda9290a05e63f5be91b418075c319d833f329387e107e86a56868e45c2f61"
+    },
+    "bit_exact_replay_verified": true,
+    "abs_diff_vs_fp32_bpb": 0.004022
+  },
+  "hostile_multiseam_stream": {
+    "frozen_int4": {
+      "mean_bpb": 2.035151,
+      "p95_chunk_bpb": 2.966284,
+      "p99_chunk_bpb": 11.77152,
+      "max_chunk_bpb": 12.63174,
+      "unrecovered_episodes": 0,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 3124,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 0
+      },
+      "final_w_sha256": "12758c328b0233ded8cdbd3f1f6e588cba57a86161feb371b69db037d45abc92",
+      "trajectory_sha256": "c5b266b3dfc10d625b34184da6be3f7074089a66ba0f4cc0167334bd4ab992f9"
+    },
+    "unbooted_q16_32_online": {
+      "mean_bpb": 1.91179,
+      "p95_chunk_bpb": 2.852203,
+      "p99_chunk_bpb": 10.823952,
+      "max_chunk_bpb": 12.193504,
+      "unrecovered_episodes": 133,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1747,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 1377
+      },
+      "final_w_sha256": "3b764d139408f92844b5189c8357e78e54b11b19fdd89779bf970715a8aa0ae6",
+      "trajectory_sha256": "436a1ea40a2e3f212a3c5884611a5ff5b53555a728cbd6e015eb5044516db994"
+    },
+    "boot1_fixed_tether": {
+      "mean_bpb": 1.881276,
+      "p95_chunk_bpb": 2.746214,
+      "p99_chunk_bpb": 11.355971,
+      "max_chunk_bpb": 12.360899,
+      "unrecovered_episodes": 64,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1585,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 1539
+      },
+      "final_w_sha256": "814471f34e036a71b6635bce53bf7325cb8e8237bc840a2d9d881c7553fa98f7",
+      "trajectory_sha256": "d3312d59b6228efbe6c4d77827cfb35837190ad0d87c6315091911bb015299ce"
+    },
+    "boot1_epsilon_mod_tether": {
+      "mean_bpb": 1.879179,
+      "p95_chunk_bpb": 2.76761,
+      "p99_chunk_bpb": 11.403141,
+      "max_chunk_bpb": 12.315871,
+      "unrecovered_episodes": 78,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1594,
+        "SINGULARITY": 0,
+        "RIDGE_OFF": 0,
+        "GOLD": 1530
+      },
+      "final_w_sha256": "5b71751ac6ef137002e39b2cfee19027fb1d3d5b744ac7e2f0a4217969a7b467",
+      "trajectory_sha256": "76b2186d400bc198c5b1493f06a4b96b83081e0a88c721b7dad3d9da2cece130"
+    },
+    "boot123_tether_frob_sar_atc": {
+      "mean_bpb": 1.939335,
+      "p95_chunk_bpb": 2.832585,
+      "p99_chunk_bpb": 11.804185,
+      "max_chunk_bpb": 12.65068,
+      "unrecovered_episodes": 0,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1819,
+        "SINGULARITY": 274,
+        "RIDGE_OFF": 46,
+        "GOLD": 985
+      },
+      "final_w_sha256": "1a33478d9b12cc9ec2520958adc9446f6e9e9829397c235d6b43346843b58c5a",
+      "trajectory_sha256": "cbe4605217ea8166d82334473d1fe8cdc1b097f1965c1786e3f0f1ce7b1d4c91"
+    },
+    "boot1234_plus_polarity_lock": {
+      "mean_bpb": 1.939335,
+      "p95_chunk_bpb": 2.832585,
+      "p99_chunk_bpb": 11.804185,
+      "max_chunk_bpb": 12.65068,
+      "unrecovered_episodes": 0,
+      "chatter_frac": 0.0,
+      "atc_counts": {
+        "CRUISE": 1819,
+        "SINGULARITY": 274,
+        "RIDGE_OFF": 46,
+        "GOLD": 985
+      },
+      "final_w_sha256": "1a33478d9b12cc9ec2520958adc9446f6e9e9829397c235d6b43346843b58c5a",
+      "trajectory_sha256": "cbe4605217ea8166d82334473d1fe8cdc1b097f1965c1786e3f0f1ce7b1d4c91"
+    },
+    "polarity_lock_p99_cut_pct": 0.0,
+    "sutton_limit_cruise_skip_frac": 0.1881
+  }
+}
