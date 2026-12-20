@@ -1,0 +1,134 @@
+{
+  "schema_version": "pvft-hutter-puffer-regime-v2-converged/v1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "elapsed_s": 68.22,
+  "eval_bytes": 65536,
+  "matched_step_budget": 3600,
+  "arms": {
+    "unified_2p07m_3600steps": {
+      "bpb": 2.307556,
+      "rent_bytes": 1156215
+    },
+    "single_380k_3600steps": {
+      "bpb": 2.43272,
+      "rent_bytes": 223370
+    },
+    "six_380k_hard_switch": {
+      "bpb": 3.448147,
+      "rent_bytes": 1387164
+    },
+    "six_380k_soft_relay_with_380k": {
+      "bpb": 2.865255,
+      "rent_bytes": 1610534
+    },
+    "six_380k_all6_logpool": {
+      "bpb": 3.471949,
+      "rent_bytes": 1387164
+    },
+    "unified_plus_380k_logpool": {
+      "bpb": 2.278546,
+      "rent_bytes": 1379585
+    }
+  },
+  "instantaneous_entropy_highlow_env_pareto": [
+    {
+      "H_tau_bits": 0.5,
+      "wake_2p07m_frac": 0.8426,
+      "bpb": 2.307945,
+      "delta_vs_always_2p07m": 0.000389,
+      "effective_active_params_k": 2127.8
+    },
+    {
+      "H_tau_bits": 1.0,
+      "wake_2p07m_frac": 0.7701,
+      "bpb": 2.312524,
+      "delta_vs_always_2p07m": 0.004967,
+      "effective_active_params_k": 1977.4
+    },
+    {
+      "H_tau_bits": 1.5,
+      "wake_2p07m_frac": 0.686,
+      "bpb": 2.323019,
+      "delta_vs_always_2p07m": 0.015462,
+      "effective_active_params_k": 1802.9
+    },
+    {
+      "H_tau_bits": 2.0,
+      "wake_2p07m_frac": 0.5872,
+      "bpb": 2.336984,
+      "delta_vs_always_2p07m": 0.029428,
+      "effective_active_params_k": 1598.1
+    },
+    {
+      "H_tau_bits": 2.5,
+      "wake_2p07m_frac": 0.4636,
+      "bpb": 2.35987,
+      "delta_vs_always_2p07m": 0.052313,
+      "effective_active_params_k": 1341.7
+    },
+    {
+      "H_tau_bits": 3.0,
+      "wake_2p07m_frac": 0.3453,
+      "bpb": 2.389049,
+      "delta_vs_always_2p07m": 0.081492,
+      "effective_active_params_k": 1096.3
+    },
+    {
+      "H_tau_bits": 4.0,
+      "wake_2p07m_frac": 0.1587,
+      "bpb": 2.423201,
+      "delta_vs_always_2p07m": 0.115645,
+      "effective_active_params_k": 709.2
+    }
+  ],
+  "per_regime_breakdown": [
+    {
+      "regime": "XML_TAG",
+      "n_bytes": 1782,
+      "unified_2p07m_bpb": 0.163,
+      "single_380k_bpb": 0.1908,
+      "specialist_380k_bpb": 0.2111,
+      "spec_minus_unified": 0.0481
+    },
+    {
+      "regime": "WIKILINK",
+      "n_bytes": 11657,
+      "unified_2p07m_bpb": 2.7054,
+      "single_380k_bpb": 2.8756,
+      "specialist_380k_bpb": 3.7642,
+      "spec_minus_unified": 1.0588
+    },
+    {
+      "regime": "INFOBOX",
+      "n_bytes": 746,
+      "unified_2p07m_bpb": 2.7938,
+      "single_380k_bpb": 2.8971,
+      "specialist_380k_bpb": 3.3825,
+      "spec_minus_unified": 0.5887
+    },
+    {
+      "regime": "NUMERIC",
+      "n_bytes": 1495,
+      "unified_2p07m_bpb": 3.1211,
+      "single_380k_bpb": 3.0946,
+      "specialist_380k_bpb": 4.0123,
+      "spec_minus_unified": 0.8913
+    },
+    {
+      "regime": "NON_ASCII",
+      "n_bytes": 360,
+      "unified_2p07m_bpb": 3.5181,
+      "single_380k_bpb": 3.9136,
+      "specialist_380k_bpb": 4.4912,
+      "spec_minus_unified": 0.9731
+    },
+    {
+      "regime": "PROSE",
+      "n_bytes": 49496,
+      "unified_2p07m_bpb": 2.2504,
+      "single_380k_bpb": 2.3714,
+      "specialist_380k_bpb": 3.4666,
+      "spec_minus_unified": 1.2163
+    }
+  ]
+}

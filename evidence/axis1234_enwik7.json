@@ -1,0 +1,61 @@
+{
+  "file": "data/enwik7",
+  "n_bytes": 10000000,
+  "axis1_tokenization_dict": [
+    {"K": 1024, "dict_raw_bytes": 8011, "n_tokens": 7401593, "bytes_per_token": 1.3511, "unigram_bpb": 4.4052},
+    {"K": 4096, "dict_raw_bytes": 34329, "n_tokens": 6125569, "bytes_per_token": 1.6325, "unigram_bpb": 3.9763},
+    {"K": 16384, "dict_raw_bytes": 129006, "n_tokens": 5042003, "bytes_per_token": 1.9833, "unigram_bpb": 3.5647},
+    {"K": 65536, "dict_raw_bytes": 130273, "n_tokens": 5026221, "bytes_per_token": 1.9896, "unigram_bpb": 3.5645}
+  ],
+  "axis2_bit_models_and_mixers_bpb": {
+    "M0_ord1": 6.961432,
+    "M1_ord2": 5.849573,
+    "M2_ord3": 4.816812,
+    "M3_ord4": 4.143054,
+    "M4_ord6": 4.415190,
+    "M5_skip23": 3.961275,
+    "M6_word_ctx": 6.122280,
+    "M7_lz_match": 7.081313,
+    "MIX_hard_switch": 3.716895,
+    "MIX_equal_linear": 4.708628,
+    "MIX_bayes_linear": 3.563381,
+    "MIX_logpool_fixed": 3.902976,
+    "MIX_online_logistic_global": 2.713169,
+    "MIX_online_logistic_6regime": 2.706979,
+    "MIX_online_logistic_6regime_plus_utf8_hard": 2.702046,
+    "full_mixer_us_per_byte": 2.8895
+  },
+  "axis3_nogood_marginal_audit": {
+    "utf8_violations": 0,
+    "utf8_forced_bits": 95866,
+    "utf8_marginal_bpb_on_top_of_logistic": 0.004933,
+    "utf8_marginal_bytes_projected_enwik9": 616628.9,
+    "xml_open_tags": 28802,
+    "xml_nested_lt_anomalies": 0,
+    "xml_unmatched_gt_anomalies": 0
+  },
+  "axis4_highlow_env_pareto": [
+    {"tau_bits": 0.25, "wake_frac": 0.992682, "bpb": 2.721227, "delta_bpb_vs_always_on": 0.014248},
+    {"tau_bits": 0.50, "wake_frac": 0.986997, "bpb": 2.733340, "delta_bpb_vs_always_on": 0.026361},
+    {"tau_bits": 1.00, "wake_frac": 0.979900, "bpb": 2.745884, "delta_bpb_vs_always_on": 0.038904},
+    {"tau_bits": 1.50, "wake_frac": 0.972047, "bpb": 2.757818, "delta_bpb_vs_always_on": 0.050839},
+    {"tau_bits": 2.00, "wake_frac": 0.944155, "bpb": 2.797916, "delta_bpb_vs_always_on": 0.090936},
+    {"tau_bits": 3.00, "wake_frac": 0.867207, "bpb": 2.967796, "delta_bpb_vs_always_on": 0.260816}
+  ],
+  "axis4_regime_telemetry": {
+    "regime_switches": 377352,
+    "mean_span_bytes": 26.50,
+    "regime_byte_fracs": [0.0233, 0.2348, 0.0521, 0.0124, 0.0012, 0.6762]
+  },
+  "axis5_simd_avx2_int8_single_core_us": {
+    "has_avx2": true,
+    "budget_limit_50h_enwik9_us": 180.0,
+    "p250k_us": 4.26,
+    "p500k_us": 9.62,
+    "p1M_us": 18.48,
+    "p2M_us": 39.16,
+    "p4M_us": 94.06,
+    "p6M_us": 129.07,
+    "p12M_us": 428.70
+  }
+}

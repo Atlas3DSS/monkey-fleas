@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "checks": {
+    "entropy_gate": true,
+    "two_scale_logpool_and_roi": true,
+    "utf8_hard_nogood_dfa": true
+  },
+  "elapsed_ms": 0.065,
+  "high_env_entropy_bits": 2.0,
+  "low_env_entropy_bits": 0.52217919,
+  "measured_v2_flea_rent_roi_x": 16.2343,
+  "schema_version": "monkey-fleas-smoke/v1"
+}
