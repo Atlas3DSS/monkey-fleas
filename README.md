@@ -5,14 +5,14 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.0
 ## Plain Overview
 
 - **What breaks without it:** Running a large model on every low-entropy byte wastes compute and hits single-core latency cliffs (`180 us/byte`), naive lag-1 surprise gating wakes the trunk `94.3%` of the time (`+0.093 bpb` loss), and floor-shifted integer online SGD drifts away from FP32.
-- **What it does:** Ships Plank-scale (`~250K` to `400K` parameter, `~220 KB` INT4+zlib, `~4` to `10 us/step` on one AVX2 CPU core) deterministic "knowing when" micromachines: instantaneous Shannon-entropy gating ($H(P_{\text{flea}}) \le \tau$), `2`-scale log-pool mixing (`16.2x` MDL rent ROI), zero-false-positive UTF-8/XML hard nogoods, bit-exact 32-bit rANS weight packing, deterministic `Q16.32` error-feedback integer online adaptation (`0.004 bpb` from FP32), and `9` bundled live-silicon evidence logs (+ `1` pre-registration JSON in `evidence/`) logging both survivors (`KG1 PASS`) and killed hypotheses (`KG2` to `KG5 FLOP`).
-- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` (`18/18` files) offline with Python 3 stdlib.
+- **What it does:** Ships Plank-scale (`~250K` to `400K` parameter, `~220 KB` INT4+zlib, `~4` to `10 us/step` on one AVX2 CPU core) deterministic "knowing when" micromachines: instantaneous Shannon-entropy gating ($H(P_{\text{flea}}) \le \tau$), `2`-scale log-pool mixing (`16.2x` MDL rent ROI), zero-false-positive UTF-8/XML hard nogoods, bit-exact 32-bit rANS weight packing, deterministic `Q16.32` error-feedback integer online adaptation (`0.004 bpb` from FP32), and `10` bundled live-silicon evidence logs (+ `2` pre-registration JSONs in `evidence/`) logging both survivors (`KG1 PASS`, `G3 PASS`) and killed hypotheses (`KG2` to `KG5 FLOP`, `G1`/`G2`/`G4 FLOP`).
+- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` (`21/21` files) offline with Python 3 stdlib.
 
 ### Opt-In Integration Hooks
 
 All code, tests, evidence JSONs, and checksums run standalone with zero vendor lock-in:
 
-- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt` (`18` tracked files).
+- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt` (`21` tracked files).
 - **Optional local inference (`atlas-ingine`):** Users reproducing `G1` Half-DMA socket maps or pairing compact Flea gates with native local serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this repository.
 - **Optional verification and omni-modal tools (`omni`):** Users evaluating the `O(1)` Verified-Ledger host coupling (`Section 8`, `Section 11`) or modular authorization/decision primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); standalone and opt-in with zero forced workflow.
 - **Sister Repositories:** [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) (`01_` to `06_`), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench).
@@ -154,6 +154,22 @@ Empirical results across `axis1` through `axis9` separate two distinct sub-megab
 1. **Manifold Flea (offline-trained, rANS-packed `INT4`):** Separate calibrated subspace predictor (`223 KB` to `2.56 MB`) that cruises solo on low-entropy spans (`axis6_v2`) or log-pools with the Host (`16.2x` MDL ROI).
 2. **Microkernel Flea (`0 B` weight rent):** Exact `O(1)` Verified-Ledger / DFA / n-gram rules paired with causal online fast-weights (`axis8 S1`, `Track 2 K3`) that track local flat-map residuals.
 3. **Host as Air Traffic Controller (2-bit trajectory classification):** `00 CRUISE` (Flea runs solo within Sutton Limit to Monkey Bound), `01 SINGULARITY` (trapped basin / loop: evict Flea and log exact nogood in VL), `10 RIDGE-OFF` (surprisal / Gram-drift spike across a seam: wake Host and fetch local flat map), `11 GOLD` (verified lower-MDL shortcut: promote into Verified Ledger).
+
+### 12. Compound-Token Prefill Subspace-Partial KV Shadowing (`PVFT-SUBSPACE-PARTIAL-SHADOW-01`, `0444` Pre-Reg `338d9074`)
+
+Bundled in [`evidence/PREREG_SUBSPACE_PARTIAL_SHADOW_01.json`](evidence/PREREG_SUBSPACE_PARTIAL_SHADOW_01.json) and [`evidence/pvft_subspace_partial_shadow_01_results.json`](evidence/pvft_subspace_partial_shadow_01_results.json) (`Qwen3.5-4B`, `24` GDN layers intact, `8` `TOCK` attention layers compressed strictly to `<= 25.0%` net KV bytes including all bitmasks/metadata, `12` post-cutoff prose continuations + `32` `K=16` multi-needle queries, RTX PRO 6000 Blackwell, `109.1s`):
+
+| Arm (`8` `TOCK` Attention Layers) | Net KV Bytes/Head/Tok | `%` of BF16 | Prose NLL (`nats`) | `K=16` Multi-Needle Exact Recall |
+|---|---:|---:|---:|---:|
+| `REF_BF16_100PCT` (Full reference) | `1024.0` | `100.0%` | `1.9281` | `13/32` (`40.6%`) |
+| **`BASE1_DENSE_INT4_25PCT` (Zero-sparsity floor)** | **`256.0`** | **`25.0%`** | **`1.9293`** | **`13/32` (`40.6%`)** |
+| `BASE2_WHOLE_TOKEN_25PCT` (Whole-token eviction) | `256.0` | `25.0%` | `2.1117` | `0/32` (`0.0%`) |
+| `BASE3_THINK_STATIC_PAIR_K25_VINT4` (Head-static `K25`) | `256.0` | `25.0%` | `2.4349` | `0/32` (`0.0%`) |
+| **`CAND_A_RESIDUAL_PARTIAL_SHADOW_25PCT`** | `256.0` | `25.0%` | `1.9529` | **`12/32` (`37.5%`)** |
+| **`CAND_B_VL_PARTIAL_CHANGE_ADAPTIVE_25PCT`** | **`244.6`** | **`23.9%`** | `1.9768` | **`13/32` (`40.6%`, `100%` of BF16)** |
+
+- **Binary Kill-Gate Verdicts:** **`G3_SUBSPACE_PARTIAL_BEATS_WHOLE_TOKEN_EVICTION` = `PASS`** (`+37.5` to `+40.6` pp recall and `-0.135` to `-0.159` nats over whole-token `25%` eviction and `ThinK`, confirming tokens behave as compound subspace objects rather than indivisible atoms). **`G1`, `G2`, `G4` = `FLOP`** because post-hoc shadowing on a frozen flat-tokenized host still trailed `BASE1 Dense Uniform INT4` (`1.9293` nats, `13/32`) on prose NLL.
+- **Architectural Consequence:** Beating the `Dense Uniform INT4` floor requires building the paired flat + manifold-aware (`either`/`or`/`nor`) charge/spin tokenizer and `<= 4` fractionalized lens hierarchy from the ground up rather than retrofitting a flat host. See [`ARCHITECTURE_INVERTED_PYRAMID.md`](ARCHITECTURE_INVERTED_PYRAMID.md) for the canonical specification and the three open kill gates.
 
 ---
 

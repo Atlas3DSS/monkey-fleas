@@ -1,0 +1,70 @@
+{
+  "schema_version": "pvft-subspace-partial-shadow-results/v1",
+  "prereg_sha256": "338d907493b42b19d60d1fe048c47f4e4847634236483e35f4906cee88408c80",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "n_prose_docs": 12,
+  "n_needle_queries": 32,
+  "elapsed_s": 109.08,
+  "verdicts": {
+    "G1_CAND_A_RESIDUAL_SHADOW_BEATS_ALL_3_BASELINES": "FLOP",
+    "G2_CAND_B_VL_PARTIAL_CHANGE_BEATS_ALL_3_BASELINES": "FLOP",
+    "G3_SUBSPACE_PARTIAL_BEATS_WHOLE_TOKEN_EVICTION": "PASS",
+    "G4_BEATS_DENSE_INT4_ZERO_SPARSITY_FLOOR": "FLOP"
+  },
+  "arms": {
+    "REF_BF16_100PCT": {
+      "net_bytes_per_head_tok": 1024.0,
+      "pct_of_bf16": 100.0,
+      "prose_nll_nats": 1.928099,
+      "prose_bpb_equiv": 2.781659,
+      "needle_k16_hits": 13,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.4062
+    },
+    "BASE1_DENSE_INT4_25PCT": {
+      "net_bytes_per_head_tok": 256.0,
+      "pct_of_bf16": 25.0,
+      "prose_nll_nats": 1.929321,
+      "prose_bpb_equiv": 2.783422,
+      "needle_k16_hits": 13,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.4062
+    },
+    "BASE2_WHOLE_TOKEN_25PCT": {
+      "net_bytes_per_head_tok": 256.0,
+      "pct_of_bf16": 25.0,
+      "prose_nll_nats": 2.111677,
+      "prose_bpb_equiv": 3.046506,
+      "needle_k16_hits": 0,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.0
+    },
+    "BASE3_THINK_STATIC_PAIR_K25_VINT4": {
+      "net_bytes_per_head_tok": 256.0,
+      "pct_of_bf16": 25.0,
+      "prose_nll_nats": 2.434921,
+      "prose_bpb_equiv": 3.512848,
+      "needle_k16_hits": 0,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.0
+    },
+    "CAND_A_RESIDUAL_PARTIAL_SHADOW_25PCT": {
+      "net_bytes_per_head_tok": 256.0,
+      "pct_of_bf16": 25.0,
+      "prose_nll_nats": 1.95289,
+      "prose_bpb_equiv": 2.817425,
+      "needle_k16_hits": 12,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.375
+    },
+    "CAND_B_VL_PARTIAL_CHANGE_ADAPTIVE_25PCT": {
+      "net_bytes_per_head_tok": 244.58,
+      "pct_of_bf16": 23.88,
+      "prose_nll_nats": 1.976771,
+      "prose_bpb_equiv": 2.851878,
+      "needle_k16_hits": 13,
+      "needle_k16_total": 32,
+      "needle_k16_recall": 0.4062
+    }
+  }
+}

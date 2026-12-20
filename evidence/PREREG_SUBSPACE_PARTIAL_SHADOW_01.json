@@ -1,0 +1,34 @@
+{
+  "schema_version": "pvft-subspace-partial-shadow-prereg/v1",
+  "study_id": "PVFT-SUBSPACE-PARTIAL-SHADOW-01",
+  "created_utc": "2026-12-20T03:40:00Z",
+  "prior_stance": "S=0 (default crap; strict binary PASS/FLOP gates locked before execution)",
+  "lit_review_inputs": [
+    "LIT-PARTIAL-1 (4e2f91): SparQ, KIVI, MLA, Quest, ThinK, Palu, ShadowKV, BLT, MegaByte, H-Net",
+    "LIT-PARTIAL-2 (f6f824): Verified 0 prior papers coupling tokenizer partial-change maps to prefill subspace-partial KV shadowing; locked Dense INT4 25% zero-sparsity floor"
+  ],
+  "host_model": "Qwen3.5-4B (24 GDN layers 100% intact; 8 TOCK attention layers compressed strictly to <=25.0% net KV bytes including metadata/bitmasks)",
+  "budget_bytes_per_head_token": {
+    "bf16_100pct": 1024,
+    "target_max_25pct": 256
+  },
+  "benchmarks": {
+    "prose_continuation": "24 post-cutoff Dec 2026 UncheatableEval docs, prefix=1024 tokens, eval continuation=256 tokens (6,144 held-out continuation tokens)",
+    "multi_needle_k16": "4 real post-cutoff prose haystacks (L~1024), 16 unique key->4-digit-code needles embedded per haystack, 8 queries/haystack (32 exact needle queries)"
+  },
+  "binary_kill_gates": {
+    "G1_CAND_A_RESIDUAL_SHADOW_BEATS_ALL_3_BASELINES": {
+      "rule": "CAND_A (per-token paired-RoPE residual partial shadow + corridor reconstruction, <=256 B/head/tok incl. 16B bitmask) strictly beats ALL THREE baselines (BASE1 Dense INT4, BASE2 Whole-Token sink4_posnorm_high_25, BASE3 ThinK head-static K25+V_INT4) on BOTH prose NLL AND K=16 needle exact recall"
+    },
+    "G2_CAND_B_VL_PARTIAL_CHANGE_BEATS_ALL_3_BASELINES": {
+      "rule": "CAND_B (causal tokenizer/VL partial-change adaptive allocation, <=256 B/head/tok incl. metadata) strictly beats ALL THREE baselines (BASE1 Dense INT4, BASE2 Whole-Token 25%, BASE3 ThinK K25+V_INT4) on BOTH prose NLL AND K=16 needle exact recall"
+    },
+    "G3_SUBSPACE_PARTIAL_BEATS_WHOLE_TOKEN_EVICTION": {
+      "rule": "At matched <=25% KV bytes, keeping 100% tokens via either subspace-partial arm (CAND_A or CAND_B) beats BASE2 Whole-Token 25% eviction on BOTH prose NLL AND K=16 recall by >= +10 pp"
+    },
+    "G4_BEATS_DENSE_INT4_ZERO_SPARSITY_FLOOR": {
+      "rule": "Either CAND_A or CAND_B strictly beats BASE1 Dense Uniform INT4 (100% tokens x 100% channels, 0 mask rent) on prose NLL (delta <= -0.002 nats) WITHOUT losing K=16 exact recall (recall >= BASE1)"
+    }
+  },
+  "certifies_zero_unknowns": false
+}
