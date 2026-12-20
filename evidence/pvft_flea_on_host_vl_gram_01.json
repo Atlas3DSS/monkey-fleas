@@ -1,0 +1,79 @@
+{
+  "schema_version": "pvft-flea-on-host-vl-gram/v1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "elapsed_s": 117.6,
+  "track1_qwen35_4b_host": {
+    "host_model": "Qwen3.5-4B",
+    "n_train_tokens": 10134,
+    "n_test_tokens": 4047,
+    "high_surprisal_thresh_bits": 4.596,
+    "k2_host_seam_detection": {
+      "vl_only_auc": 0.5815,
+      "gram_only_auc": 0.563,
+      "vl_plus_gram_flea_auc": 0.5536,
+      "flea_params": 6849,
+      "flea_int4_kb": 3.3,
+      "k2_synergy_pass": false
+    },
+    "k1_next_subspace_tile_prediction": {
+      "L0": {
+        "n_tiles": 36,
+        "k_top": 8,
+        "global_prior_recall_at_8": 0.7111,
+        "lag1_persist_recall_at_8": 0.5977,
+        "flea_early_vl_gram_recall_at_8": 0.6995,
+        "flea_full_recall_at_8": 0.7028,
+        "flea_params": 20196,
+        "flea_int4_kb": 9.9,
+        "beats_both_baselines": false,
+        "early_l0_beats_global": false
+      },
+      "L15": {
+        "n_tiles": 36,
+        "k_top": 8,
+        "global_prior_recall_at_8": 0.8937,
+        "lag1_persist_recall_at_8": 0.8546,
+        "flea_early_vl_gram_recall_at_8": 0.8896,
+        "flea_full_recall_at_8": 0.8908,
+        "flea_params": 20196,
+        "flea_int4_kb": 9.9,
+        "beats_both_baselines": false,
+        "early_l0_beats_global": false
+      },
+      "L31": {
+        "n_tiles": 36,
+        "k_top": 8,
+        "global_prior_recall_at_8": 0.9711,
+        "lag1_persist_recall_at_8": 0.9527,
+        "flea_early_vl_gram_recall_at_8": 0.9691,
+        "flea_full_recall_at_8": 0.9687,
+        "flea_params": 20196,
+        "flea_int4_kb": 9.9,
+        "beats_both_baselines": false,
+        "early_l0_beats_global": false
+      }
+    },
+    "elapsed_s": 83.37
+  },
+  "track2_enwik8_vl_ngram_host": {
+    "host_only_vl_ngram_bpb": 4.318303,
+    "flea_alone": {
+      "n_params": 236640,
+      "int4_zlib_kb": 104.7,
+      "frozen_bpb": 2.530778,
+      "online_lr008_bpb": 2.366109,
+      "vl_alpha_learned": null
+    },
+    "flea_on_vl_ngram_host": {
+      "n_params": 237760,
+      "int4_zlib_kb": 105.7,
+      "frozen_bpb": 2.245688,
+      "online_lr008_bpb": 2.145882,
+      "vl_alpha_learned": 2.748
+    },
+    "synergy_delta_frozen_bpb": -0.28509,
+    "synergy_delta_online_bpb": -0.220227,
+    "k3_host_flea_synergy_pass": true,
+    "elapsed_s": 29.76
+  }
+}

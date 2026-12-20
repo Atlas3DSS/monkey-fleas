@@ -96,6 +96,42 @@ Prior to opening the July 2026 Hutter Prize winner writeup, `axis1234`, `axis5`,
 4. Entropy-coded weight packing (`rANS`/Huffman over `-7..7` + layer-wise mixed precision), which receives `2x` score leverage under `S = |comp| + |decomp| + |archive|`.
 5. Two-scale asymmetric log-pooling (`16.2x` MDL ROI) and compact subword-byte hybrids (`15 KB` 4K BPE cut `-0.205 bpb` in `axis5`).
 
+### 7. Five-Seam `fx2-cmix-T`-Class Benchmark (`axis8`, `6.70M` Muon + `INT4` QAT, RTX PRO 6000 Blackwell)
+
+Bundled in [`evidence/axis8_fx2_flea_seams_blackwell.json`](evidence/axis8_fx2_flea_seams_blackwell.json) (`6,695,424` params, `75%` recurrent / `25%` local attention, ReLU^2, QK-norm, Muon optimizer, per-input-channel symmetric `-7..7` `INT4` QAT, `195.8s`):
+
+| Seam Tested | Held-Out Stream (`131,072` B) | Projected `enwik9` Impact | Verdict |
+|---|---:|---:|---|
+| `S0` Frozen `INT4` (`-7..7` flat `3.81 bpw`) | `1.6112 bpb` (beat `FP` `1.6263`) | `6.61 MB` `2x` double-rent | Baseline |
+| **`S3` Weight Entropy Coding (`rANS` / `lzma`)** | **`1.6112 bpb` (`0` prediction loss)** | **`-1.492 MB` (`rANS`) / `-1.043 MB` (`lzma`) `2x` rent** | **SURVIVED (`>1%` solo, `0` decode FLOPs)** |
+| **`S1` Zero-Rent Online Fast-Weight Head** | **`1.5737 bpb` (`lr=0.10`)** | **`-4.684 MB` (`0 B` extra rent)** | **SURVIVED (`4.7x` the `1%` bar)** |
+| `S5` Converged `G1` `12.5%` MLP Cleave | `1.7609` vs `1.6333` (`+0.128 bpb`) | Worse than random null (`+0.106`) | **FALSIFIED:** `axis5` pass was under-training confound; `0.8B` capacity floor holds |
+| `S2` Untrained Mid-Trunk MLP Hard Skip | `2.031` to `2.492 bpb` (`+0.42` to `+0.88`) | Residual norm corruption | **FALSIFIED:** gate between *separate calibrated* Fleas, never zero untrained mid-layers |
+| `S4` Post-Hoc Mixed `INT3` MLP | `1.870` frozen / `1.774` online | `-0.86 MB` rent vs `+20 MB` loss | **FALSIFIED:** requires explicit `INT3` QAT |
+
+### 8. Very-Small Flea Riding on Two Real Hosts (`pvft_flea_on_host_vl_gram_01.json`, `117.6s`, Blackwell)
+
+Bundled in [`evidence/pvft_flea_on_host_vl_gram_01.json`](evidence/pvft_flea_on_host_vl_gram_01.json):
+
+- **Track 2 (`K3` PASS — `105.7 KB` Flea on `O(1)` Verified-Ledger + n-gram `enwik8` Host):** Host-only scored `4.3183 bpb`; `104.7 KB` Flea-alone scored `2.5308 bpb` frozen (`2.3661 bpb` online); riding **`105.7 KB` Flea on the `VL + n-gram` Host (`+1.0 KB` weights, learned `vl_alpha = 2.748`)** dropped to **`2.2457 bpb` frozen (`-0.2851 bpb` = `35.6 MB` saved)** and **`2.1459 bpb` online (`-0.2202 bpb` = `27.5 MB` saved)**, matching our `4.53M` standalone model at `42x` less weight rent.
+- **Track 1 (`K1`/`K2` FALSIFIED on `Qwen3.5-4B` Host, `4,047` post-cutoff Dec 2026 tokens):** `<10 KB` `L0` VL+Gram Fleas did not beat static global tile frequency (`L0: 0.703 vs 0.711`, `L15: 0.891 vs 0.894`, `L31: 0.969 vs 0.971`) or predict deep Host surprise (`VL AUC 0.5815`, `Gram 0.5630`, `VL+Gram 0.5536`). Measuring `L15`/`L31` top-8 tile stationarity directly (`89.4%` to `97.1%` static) explains why static `G1` Half-DMA socket maps work without a per-token tile router, and confirms entropy gating requires a calibrated predictive Flea rather than a raw `L0` probe.
+
+### 9. Real Bit-Exact rANS Codec & Deterministic Integer Online Head (`axis9`, RTX 3090)
+
+Bundled in [`evidence/axis9_real_rans_fixedpoint_online.json`](evidence/axis9_real_rans_fixedpoint_online.json):
+
+- **Real Bit-Exact 32-Bit rANS Round-Trip (`1,392,640` `-7..7` weights):** `orig_sha256 == decoded_sha256` (`ac6a28c2...`, **`0`-bit diff verified**); achieved **`3.0251 bpw`** vs `3.0249 bpw` Shannon entropy (**`0.007%` overhead**), `0.287s` encode / `0.217s` decode in pure Python, saving **`306,990 B`** `2x` double-rent (**`1.474 MB`** scaled to `6.68M` weights).
+- **Deterministic Fixed-Point (`Q16.16`) Online Head & Floor-Shift Bias Nogood:** Frozen `INT4` scored `1.9662 bpb`; FP32 online SGD hit `1.8141 bpb` (`-0.1521 bpb`); pure integer `shift_3` hit **`1.9425 bpb` (`-0.0237 bpb`, bit-exact replay verified)**, while `shift_4` to `shift_6` regressed (`2.027` to `2.505 bpb`). Root cause isolated: arithmetic right shift (`>>`) floors toward negative infinity (`(-1) >> k == -1` vs `(+1) >> k == 0`), injecting a systematic positive weight drift at small step sizes. Symmetric rounding or error-feedback accumulators are required before integer online SGD matches FP32.
+- **Sutton-Limit Exact `VL` Profile (`299,991` held-out bytes):** `19.71%` of bytes had an exact causal `>=8`-byte match at `77.91%` exact next-byte accuracy.
+
+### 10. Architectural Synthesis: Two Flea Species & Host-as-ATC Radar
+
+Empirical results across `axis1` through `axis9` separate two distinct sub-megabyte Flea species riding on a Host (spanning the deterministic **Sutton Limit** to the calibrated probabilistic **Monkey Bound**):
+
+1. **Manifold Flea (offline-trained, rANS-packed `INT4`):** Separate calibrated subspace predictor (`223 KB` to `2.56 MB`) that cruises solo on low-entropy spans (`axis6_v2`) or log-pools with the Host (`16.2x` MDL ROI).
+2. **Microkernel Flea (`0 B` weight rent):** Exact `O(1)` Verified-Ledger / DFA / n-gram rules paired with causal online fast-weights (`axis8 S1`, `Track 2 K3`) that track local flat-map residuals.
+3. **Host as Air Traffic Controller (2-bit trajectory classification):** `00 CRUISE` (Flea runs solo within Sutton Limit to Monkey Bound), `01 SINGULARITY` (trapped basin / loop: evict Flea and log exact nogood in VL), `10 RIDGE-OFF` (surprisal / Gram-drift spike across a seam: wake Host and fetch local flat map), `11 GOLD` (verified lower-MDL shortcut: promote into Verified Ledger).
+
 ---
 
 ## Cross-Disciplinary Meaning: "Knowing When" Across ML, Anthropology, IR, Political Science & Economics

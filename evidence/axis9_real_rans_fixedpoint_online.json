@@ -1,0 +1,64 @@
+{
+  "schema_version": "pvft-hutter-axis9-real-rans-fixedpoint/v1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "elapsed_s": 181.98,
+  "real_rans_codec": {
+    "n_quant_weights": 1392640,
+    "orig_sha256": "ac6a28c294b6d88351e0be64891fab675472aa96fbbc2ec642804ed4853968cc",
+    "decoded_sha256": "ac6a28c294b6d88351e0be64891fab675472aa96fbbc2ec642804ed4853968cc",
+    "zero_bit_diff_verified": true,
+    "shannon_entropy_bpw": 3.0249,
+    "real_rans_bpw": 3.0251,
+    "rans_overhead_vs_shannon_pct": 0.007,
+    "flat_sym_bytes": 692912,
+    "real_rans_total_bytes": 539417,
+    "double_rent_saved_real_rans_bytes": 306990,
+    "scale_to_6m_double_rent_saved_mb": 1.474,
+    "encode_s": 0.287,
+    "decode_s": 0.217
+  },
+  "deterministic_fixed_point_online_head": {
+    "frozen_int4_bpb": 1.966213,
+    "fp32_online_sgd_bpb": 1.814065,
+    "fp32_delta_bpb": -0.152148,
+    "integer_fixed_point_sweep": {
+      "shift_3": {
+        "fixed_point_online_bpb": 1.942488,
+        "final_w_sha256": "f850295cf45ab2c268c698f234d1601188c43d79516e0012b840dac85911f988",
+        "trajectory_sha256": "12b9a60df7c08a0a905f7e6849a239f14715da0ea49dbddf4490c5fc54eca8ba",
+        "lr_shift": 3,
+        "delta_vs_frozen_bpb": -0.023725,
+        "bit_exact_replay_verified": true
+      },
+      "shift_4": {
+        "fixed_point_online_bpb": 2.027401,
+        "final_w_sha256": "2e9696c7ba454cc28ceb63a2cc122972166063bb82d83b9cd4d5cfd4385d7646",
+        "trajectory_sha256": "97e2f6c76550158a86264191ad8a6ebe11a1ecb17adb61f42622da64ebbf7719",
+        "lr_shift": 4,
+        "delta_vs_frozen_bpb": 0.061188,
+        "bit_exact_replay_verified": true
+      },
+      "shift_5": {
+        "fixed_point_online_bpb": 2.209483,
+        "final_w_sha256": "dea2210ff6b46cd83d6b36b2a5bf34cef18df821a9843e4732155d67332e32e9",
+        "trajectory_sha256": "18560c3222e4df6fa301b349d24d8f08fd5d20b2f50be60fb2ea645fd0c49abd",
+        "lr_shift": 5,
+        "delta_vs_frozen_bpb": 0.24327,
+        "bit_exact_replay_verified": true
+      },
+      "shift_6": {
+        "fixed_point_online_bpb": 2.505267,
+        "final_w_sha256": "7fb5d6c9d6b451b6bf05c995004bd52972ed76451c05bb39f2795f8769ad0f9e",
+        "trajectory_sha256": "1f0c03fd31fdb50006b4d61acd1943d1549f61ffb330c2db91e4957fa58323fd",
+        "lr_shift": 6,
+        "delta_vs_frozen_bpb": 0.539054,
+        "bit_exact_replay_verified": true
+      }
+    }
+  },
+  "sutton_limit_exact_vl_profile": {
+    "stream_bytes": 299991,
+    "vl_exact_match_ge8_frac": 0.1971,
+    "vl_exact_match_ge8_accuracy": 0.7791
+  }
+}
