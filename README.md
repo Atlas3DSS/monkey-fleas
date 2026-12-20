@@ -2,11 +2,20 @@
 
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-Plank-scale (`~250K`–`400K` parameter, `~220 KB` INT4+zlib, `~4`–`10 µs/step` on a single AVX2 CPU core) deterministic micromachines built for **"knowing when"** — detecting where routine low-entropy rules hold, where local context is missing, where to wake expensive global compute, and where to project noisy continuous seams back onto a discrete non-noisy grid.
+## Plain Overview
 
-- **Sister Thesis Archive:** [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) (`01_`–`06_`)
-- **Full-Stack Evaluation Harness:** [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench)
-- **Anthropology Kaggle Benchmark:** [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench)
+- **What breaks without it:** Running a large model on every low-entropy byte wastes compute and hits single-core latency cliffs (`180 us/byte`), naive lag-1 surprise gating wakes the trunk `94.3%` of the time (`+0.093 bpb` loss), and floor-shifted integer online SGD drifts away from FP32.
+- **What it does:** Ships Plank-scale (`~250K` to `400K` parameter, `~220 KB` INT4+zlib, `~4` to `10 us/step` on one AVX2 CPU core) deterministic "knowing when" micromachines: instantaneous Shannon-entropy gating ($H(P_{\text{flea}}) \le \tau$), `2`-scale log-pool mixing (`16.2x` MDL rent ROI), zero-false-positive UTF-8/XML hard nogoods, bit-exact 32-bit rANS weight packing, deterministic `Q16.32` error-feedback integer online adaptation (`0.004 bpb` from FP32), and `9` bundled live-silicon evidence logs (+ `1` pre-registration JSON in `evidence/`) logging both survivors (`KG1 PASS`) and killed hypotheses (`KG2` to `KG5 FLOP`).
+- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` (`18/18` files) offline with Python 3 stdlib.
+
+### Opt-In Integration Hooks
+
+All code, tests, evidence JSONs, and checksums run standalone with zero vendor lock-in:
+
+- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt` (`18` tracked files).
+- **Optional local inference (`atlas-ingine`):** Users reproducing `G1` Half-DMA socket maps or pairing compact Flea gates with native local serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this repository.
+- **Optional verification and omni-modal tools (`omni`):** Users evaluating the `O(1)` Verified-Ledger host coupling (`Section 8`, `Section 11`) or modular authorization/decision primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); standalone and opt-in with zero forced workflow.
+- **Sister Repositories:** [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) (`01_` to `06_`), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench).
 
 > **License Note for Compression Contests:** This research repository is licensed under `MITNC-1.0` (`LICENSE`). Any standalone executable submitted to an OSI-only benchmark (such as the Hutter Prize) must be published separately under an OSI-approved license (e.g., MIT or Apache-2.0) per contest rules.
 
@@ -14,7 +23,7 @@ Plank-scale (`~250K`–`400K` parameter, `~220 KB` INT4+zlib, `~4`–`10 µs/ste
 
 ## Measured Empirical Results & Honest Falsifications (`enwik8`, `100,000,000` Real Wikipedia XML Bytes)
 
-All numbers below come from pre-registered live-CPU (`g++ -O3 -march=native -mrecip=none`, 1 core) and live-GPU (RTX 3090, matched `3,600`-step budget) measurements bundled in `evidence/`.
+All numbers below come from pre-registered live-CPU (`g++ -O3 -march=native -mrecip=none`, 1 core) and live-GPU (RTX 3090 and RTX PRO 6000 Blackwell) measurements bundled in `evidence/`.
 
 ### 1. What Survived vs. What Failed (Confound-Free Matched `3,600`-Step Control, RTX 3090)
 
@@ -37,7 +46,7 @@ Measured strictly causally *before* observing the target byte (fast `380K` Flea 
 | `1.5` | `68.6%` | **`31.4%`** | `2.3230` | **`+0.015462`** |
 | `2.0` | `58.7%` | `41.3%` | `2.3370` | `+0.029428` |
 
-*(Naive lag-1 surprise gating failed on `enwik8` — `wake_frac = 94.3%` at `+0.093 bpb` loss — proving the gate must use instantaneous predictive entropy $H(P_{\text{flea}})$, not lagged error.)*
+*(Naive lag-1 surprise gating failed on `enwik8` at `wake_frac = 94.3%` and `+0.093 bpb` loss, proving the gate must use instantaneous predictive entropy $H(P_{\text{flea}})$, not lagged error.)*
 
 ### 3. Single-Core AVX2 Hardware Wall & Zero-False-Positive Hard Nogoods (`100M` `enwik8` Bytes)
 
@@ -113,7 +122,7 @@ Bundled in [`evidence/axis8_fx2_flea_seams_blackwell.json`](evidence/axis8_fx2_f
 
 Bundled in [`evidence/pvft_flea_on_host_vl_gram_01.json`](evidence/pvft_flea_on_host_vl_gram_01.json):
 
-- **Track 2 (`K3` PASS — `105.7 KB` Flea on `O(1)` Verified-Ledger + n-gram `enwik8` Host):** Host-only scored `4.3183 bpb`; `104.7 KB` Flea-alone scored `2.5308 bpb` frozen (`2.3661 bpb` online); riding **`105.7 KB` Flea on the `VL + n-gram` Host (`+1.0 KB` weights, learned `vl_alpha = 2.748`)** dropped to **`2.2457 bpb` frozen (`-0.2851 bpb` = `35.6 MB` saved)** and **`2.1459 bpb` online (`-0.2202 bpb` = `27.5 MB` saved)**, matching our `4.53M` standalone model at `42x` less weight rent.
+- **Track 2 (`K3` PASS: `105.7 KB` Flea on `O(1)` Verified-Ledger + n-gram `enwik8` Host):** Host-only scored `4.3183 bpb`; `104.7 KB` Flea-alone scored `2.5308 bpb` frozen (`2.3661 bpb` online); riding **`105.7 KB` Flea on the `VL + n-gram` Host (`+1.0 KB` weights, learned `vl_alpha = 2.748`)** dropped to **`2.2457 bpb` frozen (`-0.2851 bpb` = `35.6 MB` saved)** and **`2.1459 bpb` online (`-0.2202 bpb` = `27.5 MB` saved)**, matching our `4.53M` standalone model at `42x` less weight rent.
 - **Track 1 (`K1`/`K2` FALSIFIED on `Qwen3.5-4B` Host, `4,047` post-cutoff Dec 2026 tokens):** `<10 KB` `L0` VL+Gram Fleas did not beat static global tile frequency (`L0: 0.703 vs 0.711`, `L15: 0.891 vs 0.894`, `L31: 0.969 vs 0.971`) or predict deep Host surprise (`VL AUC 0.5815`, `Gram 0.5630`, `VL+Gram 0.5536`). Measuring `L15`/`L31` top-8 tile stationarity directly (`89.4%` to `97.1%` static) explains why static `G1` Half-DMA socket maps work without a per-token tile router, and confirms entropy gating requires a calibrated predictive Flea rather than a raw `L0` probe.
 
 ### 9. Real Bit-Exact rANS Codec & Deterministic Integer Online Head (`axis9`, RTX 3090)
@@ -153,12 +162,12 @@ Empirical results across `axis1` through `axis9` separate two distinct sub-megab
 *Epistemic boundary: analogies across disciplines are stated strictly as structural decision-theoretic implications, never biological or social determinism.*
 
 1. **Machine Learning & Lossless Compression (`enwik8` / `enwik9` MDL):**
-   - **High-info / low-entropy regions ($H(P_{\text{flea}}) \le \tau$):** Deterministic hard-nogood DFAs (`UTF-8`, escaped XML) + a `223 KB` Flea cruise solo with near-zero loss (`+0.0004`–`+0.015 bpb`), avoiding both the `180 µs/byte` single-core wall and low-env mixing drag.
-   - **Low-info / sparse-tangent seams ($H(P_{\text{flea}}) > \tau$):** Dual opposite of hard nogoods — pinpoints *exactly where* to wake the shared trunk, fetch local article context (`PVS` / local flat map), or deploy a cheap local greedy scout to discover new constraints and project back onto a clean discrete grid.
+   - **High-info / low-entropy regions ($H(P_{\text{flea}}) \le \tau$):** Deterministic hard-nogood DFAs (`UTF-8`, escaped XML) + a `223 KB` Flea cruise solo with near-zero loss (`+0.0004` to `+0.015 bpb`), avoiding both the `180 µs/byte` single-core wall and low-env mixing drag.
+   - **Low-info / sparse-tangent seams ($H(P_{\text{flea}}) > \tau$):** Dual opposite of hard nogoods, pinpointing *exactly where* to wake the shared trunk, fetch local article context (`PVS` / local flat map), or deploy a cheap local greedy scout to discover new constraints and project back onto a clean discrete grid.
 2. **Anthropology & Cross-Cultural Linguistics (`01_anthropology_linguistics/`):**
    - Under bounded attention (Simon 1955; Cowan 2001) and historical particularism (Boas; Geertz 1973), no global smooth prior covers local cultural flat maps. An entropy spike marks **where global extrapolation must stop**, forcing abstention and retrieval of verbatim local primary sources under community custody.
 3. **International Relations & Political Science / Policy (`03_international_relations/`, `04_political_science_policy/`):**
-   - **Knowing where to make policy (and where not to):** Blanket global rules applied to low-entropy, self-consistent local equilibria add administrative drag (analogous to the `-0.178 bpb` low-env dilution measured on `enwik7`). Lightweight local diagnostic monitors identify the exact **high-entropy jurisdictional or treaty seams** where rules collide and break — showing policymakers *where* targeted statutory or diplomatic intervention is needed and *why* existing boundaries are fracturing.
+   - **Knowing where to make policy (and where not to):** Blanket global rules applied to low-entropy, self-consistent local equilibria add administrative drag (analogous to the `-0.178 bpb` low-env dilution measured on `enwik7`). Lightweight local diagnostic monitors identify the exact **high-entropy jurisdictional or treaty seams** where rules collide and break, showing policymakers *where* targeted statutory or diplomatic intervention is needed and *why* existing boundaries are fracturing.
 4. **Microeconomics (`05_business_microeconomics/`):**
    - **MDL Carrying Cost (`rent_roi_x`):** Every unit of model or institutional overhead pays continuous rent inside total description length and survives only when its uncertainty reduction exceeds its carrying cost (`16.2×` ROI for the `223 KB` Flea log-pool; rigid 6-silo fragmentation falsified).
 
