@@ -1,0 +1,58 @@
+{
+  "schema_version": "pvft-hutter-qat-vs-online-adapt/v1",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "elapsed_s": 139.47,
+  "stream_eval_bytes": 131072,
+  "results": {
+    "fp32_baseline": {
+      "n_params": 1499520,
+      "frozen_stream_bpb": 1.915604,
+      "fp16_zlib_rent_bytes": 2767171,
+      "causal_online_head_adapt": {
+        "lr_0.01": {
+          "bpb": 1.872212,
+          "delta_vs_frozen": -0.043392
+        },
+        "lr_0.03": {
+          "bpb": 1.841908,
+          "delta_vs_frozen": -0.073696
+        },
+        "lr_0.08": {
+          "bpb": 1.821911,
+          "delta_vs_frozen": -0.093693
+        },
+        "lr_0.15": {
+          "bpb": 1.825717,
+          "delta_vs_frozen": -0.089887
+        }
+      }
+    },
+    "int4": {
+      "ptq_bpb": 1.950848,
+      "ptq_rent_bytes": 803457,
+      "qat_frozen_bpb": 1.963718,
+      "qat_online_lr005_bpb": 1.847833,
+      "qat_rent_bytes": 803892,
+      "qat_minus_ptq_bpb": 0.012871,
+      "online_minus_qat_frozen_bpb": -0.115885
+    },
+    "int3": {
+      "ptq_bpb": 2.119323,
+      "ptq_rent_bytes": 564594,
+      "qat_frozen_bpb": 2.25122,
+      "qat_online_lr005_bpb": 1.949713,
+      "qat_rent_bytes": 564094,
+      "qat_minus_ptq_bpb": 0.131897,
+      "online_minus_qat_frozen_bpb": -0.301507
+    },
+    "int2": {
+      "ptq_bpb": 4.864522,
+      "ptq_rent_bytes": 272217,
+      "qat_frozen_bpb": 10.350256,
+      "qat_online_lr005_bpb": 3.65814,
+      "qat_rent_bytes": 275477,
+      "qat_minus_ptq_bpb": 5.485734,
+      "online_minus_qat_frozen_bpb": -6.692116
+    }
+  }
+}
