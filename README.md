@@ -1,6 +1,8 @@
 # Monkey Fleas (`monkey-fleas`)
 
-**Tiny Deterministic "Knowing-When" Micromachines That Save Compute, Verify Every Seam, and Log Every Dead End.**
+## L0
+
+[Schindler](https://arxiv.org/abs/2612.15723) asks whether a model can read a fact taught elsewhere. We had a prior question. Did our own update teach anything we could recover on unseen examples? On eight arithmetic questions our 28 KB KL-tethered adapter looped and returned no exact answers. The supervised adapter returned five. [Compare all four arms](evidence/pvft_reinforce_k_flea_01_results.json).
 
 > **Ecosystem Links & Visual Demos:**
 > - **Adapter Primitives + Video/Image/Voice Galleries:** [Atlas3DSS/atlas-microfiche-fleas](https://github.com/Atlas3DSS/atlas-microfiche-fleas) · [HF Weights](https://huggingface.co/Atlas3D/atlas-microfiche-fleas) · [HF Full-Motion Demos](https://huggingface.co/datasets/Atlas3D/atlas-microfiche-fleas-demos)
@@ -9,21 +11,15 @@
 
 ---
 
-## Plain-English Guide (Who / What / Where / When / Why / What-Not)
+## What We Cannot Say
 
-- **Who:** Atlas 3DSS, building small, auditable, deterministic control and routing primitives for local AI and lossless compression.
-- **What:** A zero-dependency Python 3 library (`monkey_fleas.py`) plus `15` sealed live-silicon evidence files testing tiny (`~220 KB` INT4) "knowing-when" micromachines: instantaneous Shannon-entropy gating (cruise on predictable spans, wake the big model only on surprise), 2-scale log-pooling (`16.2×` MDL rent ROI), zero-false-positive UTF-8/XML hard-nogood DFAs, bit-exact `rANS` weight packing, and `Q16.32` error-feedback integer online adaptation.
-- **Where:** Core library + unit tests run **100% offline with Python 3.10+ standard library only** (`0` third-party dependencies, `< 0.1 s`). GPU/CPU silicon measurements ran on single-core AVX2 Linux (`g++ -O3 -march=native -mrecip=none`), RTX 3090, Tesla V100-32GB, and RTX PRO 6000 Blackwell.
-- **When:** `axis1`–`axis9`, `KG1`–`KG5`, and `PVFT-SUBSPACE-PARTIAL-SHADOW-01` (`2026-12-19`); `REINFORCE-K` popped-nogood sync + reproducibility packaging (`2026-12-20`).
-- **Why:** Running a large model on every predictable token wastes energy and hits single-core latency cliffs (`180 us/B`), while blindly fine-tuning one giant entangled mesh destroys auditability. Separating a frozen carrier from small deterministic gates and verified ledgers preserves exactness and exposes exactly where extrapolation fails.
-- **What It Is NOT (Honest Popped Nogoods):**
-  - **NOT a full Hutter Prize record compressor** — see [Atlas3DSS/1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza) for honest comparison vs `fx2-cmix-T` (`100.42 MB`).
-  - **Rigid `6 × 380K` regime silos FAILED** (`+1.14 bpb` worse than a converged shared trunk).
-  - **Floor-shifted integer SGD FAILED** (`+0.06` to `+0.54 bpb` drift; replaced by `Q16.32 EF` carry).
-  - **`REINFORCE-K` on tiny 28 KB Fleas FAILED (`0/3 FLOP`)** (`0/8` unseen exact, degenerate token loop vs `5/8` SFT Flea).
-  - **Post-hoc KV partial shadowing beat whole-token eviction (`13/32` vs `0/32`) but still trailed Dense INT4 (`1.9293` nats)** — proving ground-up manifold-aware tokenizers are required.
+The [reference implementation](monkey_fleas.py) tests entropy gating and coding decisions. The [measurements](evidence/) cover separate runs. A local smoke test cannot reproduce training or establish a Hutter Prize score.
 
----
+- The six separate predictors lost `1.14` bits per byte to the shared trunk. Floor-shifted integer updates drifted. The error-feedback test appears below.
+- REINFORCE-K missed all three gates at this budget. In the separate [M96 compression run](https://github.com/Atlas3DSS/hutter-t0-eprocess-sheaf-blind-twin/blob/df504f3aad3995e6e31c0618e640d50ed8eda214/evidence/wtd_w4_m96_rg_monad_ratchet_v100.json), a weaker frozen teacher cost `0.00964` bits per byte against direct training. The two tasks use different losses.
+- Partial cache retention matched dense INT4 recall (`13/32`) and lost on prose loss (`1.9768` vs `1.9293` nats). Whole-token eviction got `0/32`.
+
+`certifies_zero_unknowns: false`
 
 ## Target System, Data Provenance & How to Reproduce
 
@@ -45,7 +41,7 @@ cd monkey-fleas
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 python3 -B -m unittest discover -s tests -p "test_*.py" -v
-python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json
+python3 -B monkey_fleas.py --run-smoke
 sha256sum -c SHA256SUMS.txt
 ```
 
@@ -62,7 +58,7 @@ sha256sum -c SHA256SUMS.txt
 
 All numbers below come from pre-registered live-CPU (`g++ -O3 -march=native -mrecip=none`, 1 core) and live-GPU (RTX 3090 and RTX PRO 6000 Blackwell) measurements bundled in `evidence/`.
 
-### 1. What Survived vs. What Failed (Confound-Free Matched `3,600`-Step Control, RTX 3090)
+### 1. What Survived vs. What Failed (Matched `3,600`-Step Control, RTX 3090)
 
 | Arm (`65,536` held-out `enwik8` bytes, `3,600` total steps) | Held-Out `bpb` | INT4+zlib Weight Rent | Finding |
 |---|---:|---:|---|
@@ -83,7 +79,7 @@ Measured strictly causally *before* observing the target byte (fast `380K` Flea 
 | `1.5` | `68.6%` | **`31.4%`** | `2.3230` | **`+0.015462`** |
 | `2.0` | `58.7%` | `41.3%` | `2.3370` | `+0.029428` |
 
-*(Naive lag-1 surprise gating failed on `enwik8` at `wake_frac = 94.3%` and `+0.093 bpb` loss, proving the gate must use instantaneous predictive entropy $H(P_{\text{flea}})$, not lagged error.)*
+*(Naive lag-1 surprise gating failed on `enwik8` at `wake_frac = 94.3%` and `+0.093 bpb` loss, favoring instantaneous entropy here.)*
 
 ### 3. Single-Core AVX2 Hardware Wall & Zero-False-Positive Hard Nogoods (`100M` `enwik8` Bytes)
 
@@ -182,7 +178,7 @@ Bundled in [`evidence/PREREG_GRAV_BOOTS_AND_ATC_01.json`](evidence/PREREG_GRAV_B
 | `KG4_POLARITY_LOCK_ABLATION` | Antipodal cosine lock (`cos(w_t, w_0) >= 0`) triggered `0/3,124` steps (`chatter = 0.0`, byte-identical SHA-256 to `{Tether+Frobenius+SAR}`); redundant dead weight once Frobenius clamp is active | **`FLOP`** |
 | `KG5_HOST_ATC_4STATE_CLOSED_LOOP` | `0` unrecovered episodes and `18.81% >= 15%` Sutton-Limit `CRUISE` skip, but hard-reset mean `bpb` (`1.9393`) trailed unbooted (`1.9118`) | **`FLOP`** |
 
-**Popped nogoods locked permanently:** (1) Replace floor-shifted integer SGD with **Q16.32 EF carry** (`PASS`, `0.004 bpb` from FP32, bit-exact across CPUs); (2) **Kill Antipodal Polarity Lock** (`0` activations under Frobenius clamp); (3) **Kill hair-trigger hard `W=W0` ATC resets** (use smooth `epsilon`-modification / `Dynamic Eval` tether, which beat unbooted by `-0.0326 bpb` on the hostile stream).
+**Decisions for this configuration:** (1) Replace floor-shifted integer SGD with **Q16.32 EF carry** (`PASS`, `0.004 bpb` from FP32, bit-exact across CPUs); (2) **Kill Antipodal Polarity Lock** (`0` activations under Frobenius clamp); (3) **Kill hair-trigger hard `W=W0` ATC resets** (use smooth `epsilon`-modification / `Dynamic Eval` tether, which beat unbooted by `-0.0326 bpb` on the hostile stream).
 
 ### 11. Architectural Synthesis: Two Flea Species & Host-as-ATC Radar
 
@@ -205,8 +201,9 @@ Bundled in [`evidence/PREREG_SUBSPACE_PARTIAL_SHADOW_01.json`](evidence/PREREG_S
 | **`CAND_A_RESIDUAL_PARTIAL_SHADOW_25PCT`** | `256.0` | `25.0%` | `1.9529` | **`12/32` (`37.5%`)** |
 | **`CAND_B_VL_PARTIAL_CHANGE_ADAPTIVE_25PCT`** | **`244.6`** | **`23.9%`** | `1.9768` | **`13/32` (`40.6%`, `100%` of BF16)** |
 
-- **Binary Kill-Gate Verdicts:** **`G3_SUBSPACE_PARTIAL_BEATS_WHOLE_TOKEN_EVICTION` = `PASS`** (`+37.5` to `+40.6` pp recall and `-0.135` to `-0.159` nats over whole-token `25%` eviction and `ThinK`, confirming tokens behave as compound subspace objects rather than indivisible atoms). **`G1`, `G2`, `G4` = `FLOP`** because post-hoc shadowing on a frozen flat-tokenized host still trailed `BASE1 Dense Uniform INT4` (`1.9293` nats, `13/32`) on prose NLL.
-- **Architectural Consequence:** Beating the `Dense Uniform INT4` floor requires building the paired flat + manifold-aware (`either`/`or`/`nor`) charge/spin tokenizer and `<= 4` fractionalized lens hierarchy from the ground up rather than retrofitting a flat host. See [`ARCHITECTURE_INVERTED_PYRAMID.md`](ARCHITECTURE_INVERTED_PYRAMID.md) for the canonical specification and the three open kill gates.
+- **Binary Kill-Gate Verdicts:** **`G3_SUBSPACE_PARTIAL_BEATS_WHOLE_TOKEN_EVICTION` = `PASS`** (`+37.5` to `+40.6` pp recall and `-0.135` to `-0.159` nats over whole-token `25%` eviction and `ThinK`, on this frozen model). **`G1`, `G2`, `G4` = `FLOP`** because post-hoc shadowing on a frozen flat-tokenized host still trailed `BASE1 Dense Uniform INT4` (`1.9293` nats, `13/32`) on prose NLL.
+- We have yet to show that a different tokenizer would beat the dense baseline. [The proposed architecture](ARCHITECTURE_INVERTED_PYRAMID.md) lists three tests.
+
 
 ---
 
@@ -232,7 +229,7 @@ Locked in [`evidence/PREREG_OPTICAL_FLEA_DIT_SUBPIXEL_POLARIZER_01.json`](eviden
 
 - **Arbitrary Molt/Bolt Sparse-to-Coarse Ratchet:** Bolts onto entry/exit or molts at arbitrary DiT/ViT/VAE/TE layers combining `AREX-C` (`arXiv:2610.03483`) + `PHASE` Helmholtz (`arXiv:2609.37609`) smooth bulk, `4x` factorized inverted-foveation subpixel micro-LED projections (`vec4`), 3-regime Interferometric Monkey Fleas (`Sonar Array [M20 calibrated ROC] -> Free-Bounce constructive +0 / destructive +pi null steering -> Sparse Jumpers`), per-step `4x4` Mueller polarizer/gamut sink, and `O(sqrt(N))` harmonic seam inpainting (`Burt & Adelson 1983`; `Masnou & Morel 1998`).
 - **Dynamic Dictionary Randomness Bound (`arXiv:2612.15100`):** Per Yingchareonthawornchai & Zuzic (Dec 2026, Lean-verified), deterministic `O(1)` dynamic dictionaries in `O(N)` space are impossible for intermediate key lengths. Waking static tables stay deterministic `O(1)` (`FKS 1984` / `<=16`-bit short keys); dynamic online Flea/VL inserts use logged-seed salted randomized hashing (replay-deterministic given the PRNG seed) with deterministic static rebuilds deferred offline to Dreamtime.
-- **Decomposed Ephemeral Learning (`REINFORCE-K` — POPPED NOGOOD, `0/3 FLOP`, `evidence/pvft_reinforce_k_flea_01_results.json`):** Tested live on `Qwen3.5-4B` (`28 KB` 4-bit Flea, V100-32GB, `PREREG_REINFORCE_K_FLEA_01.json`). KL-tethered `REINFORCE-K` collapsed to `0/8` unseen exact (`KL = 0.9114`, degenerate Unicode token loop), losing to both same-budget SFT Flea (`5/8` unseen exact, `KL = 0.3265`) and untethered REINFORCE (`3/8`, `KL = 0.1199`). Locked as popped nogood: do not use KL-tethered `REINFORCE-K` on tiny 28 KB Fleas.
+- **Decomposed Ephemeral Learning (`REINFORCE-K`, `0/3` gates met, `evidence/pvft_reinforce_k_flea_01_results.json`):** Tested live on `Qwen3.5-4B` (`28 KB` 4-bit Flea, V100-32GB, `PREREG_REINFORCE_K_FLEA_01.json`). KL-tethered `REINFORCE-K` collapsed to `0/8` unseen exact (`KL = 0.9114`, degenerate Unicode token loop), losing to both same-budget SFT Flea (`5/8` unseen exact, `KL = 0.3265`) and untethered REINFORCE (`3/8`, `KL = 0.1199`). We rejected this update at the tested budget.
 - **Survivor-Gated Phase 0 / Phase 0.5:** Only primitives surviving silicon kill-gates (`K1` to `K6`) promote into `atlas-ingine` adapters, non-monolithic manifold-aware quants across served LLMs/TEs/DiTs/ViTs/VAEs/Audio, end-to-end benchmarks, and first-class Omni UX/docs.
 
 ---
@@ -240,7 +237,7 @@ Locked in [`evidence/PREREG_OPTICAL_FLEA_DIT_SUBPIXEL_POLARIZER_01.json`](eviden
 ## Quickstart & Verification
 
 ```bash
-python3 -B monkey_fleas.py --run-smoke --out smoke_receipt.json
+python3 -B monkey_fleas.py --run-smoke
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
 sha256sum -c SHA256SUMS.txt
 ```
