@@ -7,13 +7,22 @@
 > **Ecosystem Links & Visual Demos:**
 > - **Adapter Primitives + Video/Image/Voice Galleries:** [Atlas3DSS/atlas-microfiche-fleas](https://github.com/Atlas3DSS/atlas-microfiche-fleas) · [HF Weights](https://huggingface.co/Atlas3D/atlas-microfiche-fleas) · [HF Full-Motion Demos](https://huggingface.co/datasets/Atlas3D/atlas-microfiche-fleas-demos)
 > - **1-CPU Lossless Compression Game & Scoreboard:** [Atlas3DSS/1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza)
-> - **License:** `MITNC-1.0` ([`LICENSE`](LICENSE)) — OSI/MIT contest compatibility note below.
+> - **License:** `MITNC-1.0` ([`LICENSE`](LICENSE)); OSI/MIT contest compatibility note below.
 
 ---
 
 ## What We Cannot Say
 
-The [reference implementation](monkey_fleas.py) tests entropy gating and coding decisions. The [measurements](evidence/) cover separate runs. A local smoke test cannot reproduce training or establish a Hutter Prize score.
+The [reference implementation](monkey_fleas.py) tests entropy gating and coding decisions across `15` JSON files in [`evidence/`](evidence/) (`11` live-silicon evidence logs + `4` pre-registrations: `3` executed and `1` `PRE_REGISTERED_UNRUN` Optical-Flea DiT/ViT/VAE/TE kill-gate) alongside [`ARCHITECTURE_INVERTED_PYRAMID.md`](ARCHITECTURE_INVERTED_PYRAMID.md). A local smoke test cannot reproduce training or establish a Hutter Prize score.
+
+### Opt-In Integration Hooks
+
+All code, tests, evidence JSONs, and checksums run standalone with zero vendor lock-in:
+
+- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests) and `sha256sum -c SHA256SUMS.txt`.
+- **Optional local inference (`atlas-ingine`):** Users reproducing `G1` Half-DMA socket maps or pairing compact Flea gates with native local serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this repository.
+- **Optional verification and omni-modal tools (`omni`):** Users evaluating the `O(1)` Verified-Ledger host coupling or modular authorization/decision primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); standalone and opt-in with zero forced workflow.
+- **Sister Repositories:** [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold), [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis) (`01_` to `07_`), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench).
 
 - The six separate predictors lost `1.14` bits per byte to the shared trunk. Floor-shifted integer updates drifted. The error-feedback test appears below.
 - REINFORCE-K missed all three gates at this budget. In the separate [M96 compression run](https://github.com/Atlas3DSS/hutter-t0-eprocess-sheaf-blind-twin/blob/df504f3aad3995e6e31c0618e640d50ed8eda214/evidence/wtd_w4_m96_rg_monad_ratchet_v100.json), a weaker frozen teacher cost `0.00964` bits per byte against direct training. The two tasks use different losses.
@@ -24,11 +33,11 @@ The [reference implementation](monkey_fleas.py) tests entropy gating and coding 
 ## Target System, Data Provenance & How to Reproduce
 
 ### Target System & Dependencies
-- **Core Library (`monkey_fleas.py` & `tests/`):** Linux, macOS, or Windows (`x86_64` / `arm64`), Python **3.10–3.12**, standard library only (`0` external packages; declared in [`pyproject.toml`](pyproject.toml) and [`requirements.txt`](requirements.txt)).
+- **Core Library (`monkey_fleas.py` & `tests/`):** Linux, macOS, or Windows (`x86_64` / `arm64`), Python **3.10 to 3.12**, standard library only (`0` external packages; declared in [`pyproject.toml`](pyproject.toml) and [`requirements.txt`](requirements.txt)).
 - **Optional Research Case Scripts (`cases/`):** `g++` with AVX2 (`-O3 -march=native -mrecip=none`) for the C++ single-core benchmark, and PyTorch `>=2.2` + CUDA GPU (`>=16 GB` VRAM) for GPU training cases.
 
 ### Data Provenance & Limitations
-- **Compression Benchmarks (`axis1`–`axis9`, `KG1`–`KG5`):** Evaluated on standard `enwik7` (`10 MB`) and `enwik8` (`100 MB`) English Wikipedia XML dumps (CC-BY-SA / GFDL) with strictly causal held-out evaluation slices and zero lookahead.
+- **Compression Benchmarks (`axis1` to `axis9`, `KG1` to `KG5`):** Evaluated on standard `enwik7` (`10 MB`) and `enwik8` (`100 MB`) English Wikipedia XML dumps (CC-BY-SA / GFDL) with strictly causal held-out evaluation slices and zero lookahead.
   - *Limitations:* `enwik8` is English Wikipedia XML (rich in markup and repetition); `enwik9` sizes are linear projections without Wikipedia-specific `fx2` dictionaries or full `cmix` mixers.
 - **LLM Subspace & `REINFORCE-K` Benchmarks (`Qwen3.5-4B`):** Evaluated on disjoint post-cutoff prose continuations, multi-needle retrieval fixtures (`K=16`), and synthetic arithmetic verification prompts.
   - *Limitations:* Narrow controlled probes verify structural invariants and failure shapes rather than general open-domain chat quality.
