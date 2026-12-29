@@ -6,6 +6,7 @@
 
 > **Ecosystem Links & Visual Demos:**
 > - **Adapter Primitives + Video/Image/Voice Galleries:** [Atlas3DSS/atlas-microfiche-fleas](https://github.com/Atlas3DSS/atlas-microfiche-fleas) · [HF Weights](https://huggingface.co/Atlas3D/atlas-microfiche-fleas) · [HF Full-Motion Demos](https://huggingface.co/datasets/Atlas3D/atlas-microfiche-fleas-demos)
+> - **Monkey Trainer (`M108`, Two-Stop `BNTC` Coupled Collar & Zero-Flip Scale Companion):** [Atlas3DSS/platos-toolkit/tools/monkey_trainer](https://github.com/Atlas3DSS/platos-toolkit/tree/main/tools/monkey_trainer)
 > - **1-CPU Lossless Compression Game & Scoreboard:** [Atlas3DSS/1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza)
 > - **License:** `MITNC-1.0` ([`LICENSE`](LICENSE)); OSI/MIT contest compatibility note below.
 
